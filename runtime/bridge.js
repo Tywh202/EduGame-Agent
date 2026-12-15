@@ -22,7 +22,7 @@
     if (!status) {
       status = document.createElement('div');
       status.setAttribute('role', 'status');
-      status.style.cssText = 'position:fixed;z-index:2147483647;left:50%;bottom:5vh;transform:translateX(-50%);padding:12px 22px;color:white;background:#18181bdf;border:1px solid #ffffff2b;border-radius:30px;box-shadow:0 6px 26px #0002;backdrop-filter:blur(14px);font:14px/1.5 system-ui;max-width:86vw;pointer-events:none';
+      status.style.cssText = 'position:fixed;z-index:2147483647;left:50%;bottom:5vh;transform:translateX(-50%);padding:12px 22px;color:white;background:#18181bdf;border:1px solid #ffffff2b;border-radius:30px;box-shadow:0 6px 26px #0002;backdrop-filter:blur(14px);font:14px/1.5 var(--ui-type);max-width:86vw;pointer-events:none';
       document.body.append(status);
     }
     status.textContent = message;
@@ -112,5 +112,3 @@
     if (event.target instanceof Element && event.target.closest('#drop-zone,.upload-box')) openStudio(event);
   }, true);
 })();
-
-
