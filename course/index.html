@@ -10,7 +10,7 @@
   <link rel="preload" as="font" href="../fonts/text.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts/type.css">
   <link rel="stylesheet" href="./course.css">
-  <script type="module" src="./course.js"></script>
+  <script type="module" src="./course.js?v=2"></script>
 </head>
 <body>
   <header><nav>
@@ -26,10 +26,10 @@
       <section class="paper">
         <div class="head">
           <h2 data-en="Course material">课程资料</h2>
-          <button type="button" id="sample" data-en="Try a sample">填入示例</button>
+          <button type="button" id="sample" disabled data-en="Try a sample">填入示例</button>
         </div>
         <label class="drop" id="drop">
-          <input type="file" id="file" multiple accept=".pdf,.pptx,.docx,.txt,.md,.markdown"
+          <input type="file" id="file" disabled multiple accept=".pdf,.pptx,.docx,.txt,.md,.markdown"
                  aria-label="选择课程文件" data-label="Choose course files">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 29V5m-9 9 9-9 9 9M13 20H9a4 4 0 0 0-4 4v14a4 4 0 0 0 4 4h30a4 4 0 0 0 4-4V24a4 4 0 0 0-4-4h-4"/></svg>
           <strong data-en="Choose files or drop them here">选择文件或拖放到这里</strong>

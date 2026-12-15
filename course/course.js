@@ -61,7 +61,7 @@ function refresh() {
   }));
   byId('start').disabled = loading || submitting;
   byId('start').textContent = local() ? tr('生成并进入游戏', 'Create and play') : tr('发送给模型并生成', 'Send to model and play');
-  byId('file').disabled = loading || submitting;
+  byId('file').disabled = byId('sample').disabled = loading || submitting;
   const url = new URL(location.href);
   url.searchParams.set('game', game());
   history.replaceState(null, '', url);
