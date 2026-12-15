@@ -66,7 +66,7 @@ function snapshot(data) {
   });
 }
 
-async function initialize() {
+async function initialize(port) {
   importScripts(runtime + 'pyodide.js');
   const startPython = loadPyodide({ indexURL: runtime }).then(async engine => {
     await engine.loadPackage(['fastapi', 'openai', 'pillow', 'sqlite3']);
@@ -75,7 +75,7 @@ async function initialize() {
   for (const name of libraries) {
     const url = new URL(name, runtime).href;
     pending.set(url, decoded(url + '.txt').then(response => {
-      self.postMessage({loaded: ++loaded, total: libraries.length});
+      port.postMessage({loaded: ++loaded, total: libraries.length});
       return response;
     }).catch(() => null));
   }
@@ -90,8 +90,8 @@ async function initialize() {
   py.FS.writeFile(dbPath, py.FS.readFile('/app/sample.sqlite3'));
 }
 
-async function localRequest(req) {
-  startup ??= initialize();
+async function localRequest(req, port) {
+  startup ??= initialize(port);
   await startup;
   const run = async () => {
     if (storage) {
@@ -112,14 +112,19 @@ async function localRequest(req) {
   return navigator.locks ? navigator.locks.request(storeName, run) : run();
 }
 
-self.onmessage = ({data}) => {
-  queue = queue.then(async () => {
-    try {
-      self.postMessage({id: data.id, result: await localRequest(data)});
-    } catch (error) {
-      console.error(String(error));
-      self.postMessage({id: data.id, failed: true});
-    }
-  });
-};
+// Each document owns its request IDs. Always send a reply to the requesting port.
+function connect(port) {
+  port.onmessage = ({data}) => {
+    queue = queue.then(async () => {
+      try {
+        port.postMessage({id: data.id, result: await localRequest(data, port)});
+      } catch (error) {
+        console.error(String(error));
+        port.postMessage({id: data.id, failed: true});
+      }
+    });
+  };
+}
 
+if ('onconnect' in self) self.onconnect = event => connect(event.ports[0]);
+else connect(self);

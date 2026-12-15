@@ -1,0 +1,58 @@
+#opening-court { display: none; }
+.opening-court body { overflow: hidden; }
+.opening-court #opening-court {
+  position: fixed;
+  z-index: 99990;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 25px;
+  background: #f2eeeb;
+  isolation: isolate;
+  padding: 0 16px 52dvh;
+  text-align: center;
+  color: #1d1d1f;
+  font-family: var(--ui-type);
+}
+#opening-court::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  height: 62dvh;
+  width: 93dvh;
+  left: 50%;
+  transform: translateX(-50%);
+  background: url(../basketball.webp) center bottom / cover;
+  mask-image: linear-gradient(to right, transparent, black 19% 81%, transparent), linear-gradient(transparent, black 6%);
+  mask-composite: intersect;
+}
+#opening-court strong {
+  letter-spacing: -.04em;
+  font-size: clamp(36px, 5vw, 78px);
+  line-height: 1.04;
+}
+#opening-court progress {
+  border: 0;
+  width: min(210px, 50vw);
+  height: 5px;
+  border-radius: 4px;
+  overflow: hidden;
+  accent-color: #ec5516;
+}
+#opening-court progress::-webkit-progress-bar { background: #d8d0cb; }
+#opening-court progress::-webkit-progress-value { background: #ec5516; transition: width .25s; }
+#opening-court a { color: #0066cc; font-size: 14px; text-decoration: none; }
+@media(prefers-reduced-motion: no-preference) {
+  #opening-court progress:indeterminate {
+    background: linear-gradient(90deg, #d8d0cb, #ec5516, #d8d0cb) 0 0 / 200% 100%;
+    animation: court-pulse 1.3s ease-in-out infinite alternate;
+  }
+  #opening-court progress:indeterminate::-webkit-progress-bar { background: transparent; }
+  @keyframes court-pulse { to { background-position: 100% 0; } }
+}
+@media(max-height: 510px) {
+  .opening-court #opening-court { gap: 12px; padding-bottom: 42dvh; }
+  #opening-court::before { height: 49dvh; width: 73.5dvh; }
+}

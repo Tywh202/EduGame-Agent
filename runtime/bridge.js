@@ -17,6 +17,14 @@
   };
   const text = (zh, en) => lang() === 'en' ? en : zh;
 
+  if (location.pathname.startsWith(base + '/studio/') && new URLSearchParams(location.search).has('court')) {
+    document.documentElement.classList.add('opening-court');
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelector('#opening-court strong').textContent = text('投篮配对', 'Basketball Matching');
+      document.querySelector('#opening-court a').textContent = text('返回首页', 'Back to home');
+    });
+  }
+
   function notify(message, failed = false) {
     if (!document.body) return;
     if (!status) {
@@ -31,11 +39,22 @@
 
   function launch() {
     if (worker) return;
-    worker = new Worker(base + '/runtime/worker.js');
+    const url = base + '/runtime/worker.js?v=2';
+    // Retain a warm interpreter across the Course Studio to game navigation.
+    let engine;
+    if (typeof SharedWorker !== 'undefined') {
+      try { engine = new SharedWorker(url, {name: 'edugame-aie1903-v2', extendedLifetime: true}); }
+      catch { /* Restricted browser profile. Use a dedicated worker below. */ }
+    }
+    engine ??= new Worker(url);
+    worker = engine.port ?? engine;
     loading = setTimeout(() => notify(text('正在载入游戏引擎，首次打开需要片刻。',
       'Loading the game engine for the first time…')), 900);
     worker.onmessage = ({data}) => {
       if (data.total) {
+        const meter = document.querySelector('#opening-court progress');
+        if (meter && data.loaded < data.total) meter.value = data.loaded / data.total;
+        else meter?.removeAttribute('value');
         if (status) notify(data.loaded < data.total
           ? text('正在载入游戏资源', 'Loading game files') + '  ' + data.loaded + ' / ' + data.total
           : text('正在启动游戏引擎…', 'Starting the game engine…'));
@@ -53,13 +72,14 @@
         active.reject(Error(message));
       } else active.resolve(data.result);
     };
-    worker.onerror = () => {
+    engine.onerror = () => {
       clearTimeout(loading);
       const message = text('游戏引擎载入失败，请刷新页面重试。', 'The engine could not load. Refresh to retry.');
       notify(message, true);
       for (const call of calls.values()) call.reject(Error(message));
       calls.clear();
-      worker.terminate();
+      if (engine.port) engine.port.close();
+      else engine.terminate();
       worker = null;
     };
   }

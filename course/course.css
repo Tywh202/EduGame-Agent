@@ -103,4 +103,3 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   textarea, .field :is(input,select) { font-size: 16px; }
 }
 @media (max-width: 360px) { .links a { display: none; } section { padding: 18px; } }
-

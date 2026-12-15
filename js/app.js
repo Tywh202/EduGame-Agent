@@ -925,4 +925,4 @@ engine.subscribe((snapshot) => {
   }
 });
 setInterval(tick, 500);
-run(boot);
+run(boot).finally(() => document.documentElement.classList.remove('opening-court'));
