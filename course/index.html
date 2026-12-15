@@ -10,7 +10,7 @@
   <link rel="preload" as="font" href="../fonts/text.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts/type.css">
   <link rel="stylesheet" href="./course.css?v=3">
-  <script type="module" src="./course.js?v=3"></script>
+  <script type="module" src="./course.js?v=4"></script>
 </head>
 <body>
   <header><nav>
@@ -92,14 +92,14 @@
         </label>
         <h2 data-en="Question source">出题方式</h2>
         <div class="modes">
-          <label><input type="radio" name="mode" value="ai" checked><span data-en="AI questions">AI 出题</span></label>
-          <label><input type="radio" name="mode" value="local"><span data-en="Local practice">本地练习</span></label>
+          <label><input type="radio" name="mode" value="ai" checked disabled><span data-en="AI questions">AI 出题</span></label>
+          <label><input type="radio" name="mode" value="local" disabled><span data-en="Local practice">本地练习</span></label>
         </div>
         <div id="local-info" class="fine" hidden>
           <span data-en="No API key needed. Your material and progress stay in this browser.">免密钥，资料和进度保存在当前浏览器。</span>
           <span id="limit"></span>
         </div>
-        <fieldset id="provider">
+        <fieldset id="provider" disabled>
           <details id="developer-options">
             <summary>
               <span data-en="Developer options">开发者选项</span>

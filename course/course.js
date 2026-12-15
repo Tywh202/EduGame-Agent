@@ -134,7 +134,7 @@ window.addEventListener('pagehide', () => {
 });
 window.addEventListener('pageshow', event => {
   // Browsers may restore checkbox state on back navigation, even without a saved setting.
-  if (event.persisted || !developerConfirmed) {
+  if (event.persisted || (developerToggle.checked && !developerConfirmed && !developerDialog.open)) {
     resetDeveloper();
     if (event.persisted) status();
     refresh();
