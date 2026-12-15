@@ -2,9 +2,9 @@
 .palace-stealth,.palace-field{position:absolute;inset:0;width:100%;height:100%;display:block;color:#faeace}
 .palace-field{touch-action:none;cursor:crosshair}
 .palace-tools{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:.4rem;max-width:calc(100% - 24px);flex-wrap:wrap}
-.palace-tools button,.palace-pad button{color:#f5e1ba;background:#18272ded;border:1px solid #9a9279;border-radius:3px;min-height:38px;padding:.3rem .7rem;box-shadow:0 2px 7px #101f24aa;font:600 clamp(12px,1.2vw,16px)/1.15 system-ui,sans-serif}
+.palace-tools button,.palace-pad button{color:#f5e1ba;background:#18272ded;border:1px solid #9a9279;border-radius:3px;min-height:38px;padding:.3rem .7rem;box-shadow:0 2px 7px #101f24aa;font:600 clamp(12px,1.2vw,16px)/1.15 var(--ui-type)}
 .palace-tools button[aria-pressed=true]{background:#435e54}
-.palace-alarm{background:#15242bd9;padding:.32rem .68rem;border-left:2px solid #c6ab73;font:500 clamp(11px,1.1vw,14px)/1.3 system-ui,sans-serif}
+.palace-alarm{background:#15242bd9;padding:.32rem .68rem;border-left:2px solid #c6ab73;font:500 clamp(11px,1.1vw,14px)/1.3 var(--ui-type)}
 .palace-pad{display:none}
 .palace-plan{width:min(92vw,1020px);max-height:88dvh;padding:clamp(12px,3vw,26px);background:#e8d4a6;color:#47392a;border:4px double #6e5b40;box-shadow:0 15px 50px #080d15be}
 .palace-plan[open]{display:block}

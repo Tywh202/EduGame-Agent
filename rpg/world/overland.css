@@ -61,7 +61,7 @@ body:has(.lr-world) {
   max-width: 24ch;
   margin: 4px 0 0;
   color: #ffdf9f;
-  font: 600 clamp(12px, 1.1vw, 15px)/1.35 system-ui, sans-serif;
+  font: 600 clamp(12px, 1.1vw, 15px)/1.35 var(--ui-type);
 }
 @media (max-width: 550px) {
   .lr-field-objective { max-width: 17ch; }
@@ -227,8 +227,8 @@ body:has(.lr-world) {
 }
 .lr-field-instrument button[aria-pressed='true'] { border-color: #f4d085; background: #5b543a; }
 .lr-field-instrument button:disabled { opacity: .52; cursor: default; }
-.lr-field-instrument small { display: block; font: 600 12px/1.3 system-ui; color: #c5e4e7; }
-.lr-dialog-layer .lr-field-instrument p { margin: 0; font: 500 13px/1.45 system-ui; }
+.lr-field-instrument small { display: block; font: 600 12px/1.3 var(--ui-type); color: #c5e4e7; }
+.lr-dialog-layer .lr-field-instrument p { margin: 0; font: 500 13px/1.45 var(--ui-type); }
 .lr-field-instrument p:empty { display: none; }
 .lr-buoys { border-top: 3px solid #72b9c1; }
 .lr-winch { border-top: 3px solid #c99d61; }

@@ -118,7 +118,7 @@
   position: absolute; bottom: calc(100% + 2px); left: 50%; translate: -50% 0;
   padding: 3px 8px; border: 1px solid #dbcc9a; border-radius: 3px;
   background: #273a31f5; color: #ffebae; white-space: nowrap;
-  font: 700 clamp(11px, 1.1vw, 14px)/1.25 system-ui, sans-serif;
+  font: 700 clamp(11px, 1.1vw, 14px)/1.25 var(--ui-type);
   text-shadow: 0 1px #1c3229;
 }
 .rpg-stage-tell::after {

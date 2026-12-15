@@ -601,6 +601,7 @@ function closeInspector(updateCam = true) {
 
 /* ===================== ONBOARDING (3 DISTINCT FACTIONS) ===================== */
 function renderOnboarding() {
+  el.btnLaunchCampaign.disabled = appState.ingestingBusy;
   const factions = appState.catalog.factions;
   el.onboardingFactions.innerHTML = '';
 

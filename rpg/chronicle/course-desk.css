@@ -34,7 +34,7 @@
 .desk-file-field:hover,.desk-file-field:focus-within { color:#fff5dd; border-color:#f5d49f; background:#ffffff11;outline:1px solid #eacf9e;outline-offset:2px; }
 .desk-file-field input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }
 .desk-file-symbol { color:var(--desk-gold); font-size:1.25rem; }
-.desk-formats { font: .65rem/1.5 system-ui,sans-serif; color:#c0c7c6; letter-spacing:.035em; }
+.desk-formats { font: .65rem/1.5 var(--ui-type); color:#c0c7c6; letter-spacing:.035em; }
 #desk-filenames { font-size:.82rem; line-height:1.55; overflow-wrap:anywhere; color:#e8dabd; }
 #desk-filenames:empty,#desk-progress:empty { display:none; }
 #desk-level-row,#desk-page-row { display:grid; gap:5px; color:var(--desk-muted); font-size:.82rem;}

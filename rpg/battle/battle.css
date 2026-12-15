@@ -631,6 +631,6 @@
   padding-inline-start: .65em;
   border-inline-start: 1px solid #9e977c;
   color: #ffe0a0;
-  font: 650 .72rem/1.15 system-ui, sans-serif;
+  font: 650 .72rem/1.15 var(--ui-type);
   white-space: nowrap;
 }

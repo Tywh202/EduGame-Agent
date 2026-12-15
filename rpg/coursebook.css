@@ -2,7 +2,7 @@
   box-sizing:border-box; width:min(44rem, calc(100vw - 20px)); max-height:min(76dvh, 45rem);
   padding:0; overflow:auto; overscroll-behavior:contain; color:#302e24;
   border:2px solid #b7995e; border-radius:5px; background:#f5ecd4;
-  box-shadow:0 12px 52px #0b171cd9; font:1rem/1.55 system-ui,sans-serif;
+  box-shadow:0 12px 52px #0b171cd9; font:1rem/1.55 var(--ui-type);
 }
 .coursebook::backdrop { background:#10202391; }
 .coursebook header {

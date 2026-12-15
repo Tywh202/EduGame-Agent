@@ -19,7 +19,7 @@
   padding: 6px 11px;
   min-height: 38px;
   cursor: pointer;
-  font: 600 14px/1.3 system-ui;
+  font: 600 14px/1.3 var(--ui-type);
 }
 #game-chrome button[hidden] {
   display: none;
@@ -179,7 +179,7 @@ body:has(#story-dialog[open]) .lr-world :is(.lr-touchpad, .lr-field-action, .lr-
   padding-bottom: 4px;
   margin-bottom: 8px;
 }
-.sc-chapter, .sc-count, .sc-choice-keys, .sc-quiet { font: 500 0.78rem/1.3 system-ui, sans-serif; }
+.sc-chapter, .sc-count, .sc-choice-keys, .sc-quiet { font: 500 0.78rem/1.3 var(--ui-type); }
 .sc-chapter, .sc-count, .sc-choice-keys { color: #d7c5a2; }
 .sc-card h2 {
   margin: 0;

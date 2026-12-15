@@ -21,6 +21,7 @@
     }
   </script>
 <link rel="stylesheet" href="/EduGame-Agent/fonts/type.css">
+<link rel="icon" href="../../favicon.svg">
 </head>
 <body data-view="onboarding" data-faction="lumina">
   <!-- Layer 0: Real-Time 3D Two-Tier Orbital Stage -->
@@ -100,7 +101,7 @@
             <input id="onboard-file-input" type="file" accept=".pdf,.pptx,.docx,.txt,.md,.png,.jpg,.jpeg" multiple style="display:none;" />
             <span id="onboard-upload-status" class="upload-inline-status"></span>
           </div>
-          <button class="btn-cyber gold chamfer-sm" id="btn-launch-campaign" style="padding:12px 28px;font-size:15px;" data-en="Open sector map →">
+          <button class="btn-cyber gold chamfer-sm" id="btn-launch-campaign" disabled style="padding:12px 28px;font-size:15px;" data-en="Open sector map →">
             接入智域战略总图 →
           </button>
         </div>
@@ -233,6 +234,6 @@
     <div class="battle-console chamfer" id="battle-console"></div>
   </section>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./matrix.js" onerror="import('./app.js')"></script>
 </body>
 </html>

@@ -35,6 +35,12 @@
     loading = setTimeout(() => notify(text('正在载入游戏引擎，首次打开需要片刻。',
       'Loading the game engine for the first time…')), 900);
     worker.onmessage = ({data}) => {
+      if (data.total) {
+        if (status) notify(data.loaded < data.total
+          ? text('正在载入游戏资源', 'Loading game files') + '  ' + data.loaded + ' / ' + data.total
+          : text('正在启动游戏引擎…', 'Starting the game engine…'));
+        return;
+      }
       clearTimeout(loading);
       status?.remove();
       status = null;

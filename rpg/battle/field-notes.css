@@ -15,7 +15,7 @@
   border-top: 1px solid #ddbd81b0;
   background: linear-gradient(100deg, #10282ced, #132f30e6 54%, #182c2edb);
   box-shadow: inset 0 2px #f8daa21c, 0 -8px 28px #0c272541;
-  font: 400 1rem/1.48 var(--body, system-ui);
+  font: 400 1rem/1.48 var(--body, var(--ui-type));
 }
 .bf-immersive .bf-field-notes::backdrop { background: transparent; }
 .bf-note-sheet { position: relative; height: 100%; }

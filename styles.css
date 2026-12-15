@@ -786,9 +786,7 @@
     max-height: 220px;
     overflow: auto;
     font:
-      11px/1.6 'Segoe UI',
-      'Microsoft YaHei',
-      sans-serif;
+      11px/1.6 var(--ui-type);
     background: #f5f8fc;
     padding: 12px;
   }
@@ -1491,7 +1489,7 @@
   .game-matrix { background: radial-gradient(at 76% 44%,#50738c,#1a253e 68%); }
   .game-matrix img { object-fit: contain; object-position: 85% 20%; }
   .game-caption { display: grid; padding: clamp(15px, 2vw, 25px); }
-  .game-caption strong { color: #fff; font: 700 clamp(20px, 2.4vw, 33px)/1.2 Georgia, 'Microsoft YaHei', serif; }
+  .game-caption strong { color: #fff; font: 700 clamp(20px, 2.4vw, 33px)/1.2 LanternBook, var(--ui-type); }
   .game-caption small { margin-top: 5px; color: #f0f2e8; font-size: 13px; }
   .game-lantern .game-caption small { margin: 0 0 5px; color: #f7cf84; font-weight: 700; }
   .game-editions summary, .game-editions details a { color: var(--teal); font-size: 14px; }
@@ -1517,7 +1515,7 @@
     margin-bottom: 24px; padding: clamp(25px, 4vw, 52px); border-radius: 20px; color: #fff;
   }
   .banner-copy { z-index: 1; max-width: min(47%, 42ch); }
-  .banner-copy h2 { margin: 0 0 14px; font: 700 clamp(32px, 4vw, 58px)/1.12 Georgia, 'Microsoft YaHei', serif; }
+  .banner-copy h2 { margin: 0 0 14px; font: 700 clamp(32px, 4vw, 58px)/1.12 LanternBook, var(--ui-type); }
   .banner-copy p { font-size: clamp(14px, 1.3vw, 18px); line-height: 1.65; }
   .banner-copy .button { display: inline-flex; margin-top: 20px; padding: 9px 18px; text-decoration: none; }
   .lantern-banner {
