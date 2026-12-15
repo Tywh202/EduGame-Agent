@@ -1,0 +1,82 @@
+#noesis-dev-toggle {
+  position: fixed;
+  top: 86px;
+  right: 14px;
+  z-index: 180;
+  border: 1px solid var(--gold);
+  background: #10182e;
+  color: var(--gold);
+  padding: 8px 12px;
+  font: 700 12px var(--sans);
+  cursor: pointer;
+}
+#noesis-dev-panel {
+  position: fixed;
+  top: 128px;
+  right: 14px;
+  bottom: 20px;
+  width: min(420px, calc(100vw - 28px));
+  z-index: 180;
+  display: flex;
+  flex-direction: column;
+  background: rgba(7, 13, 27, .98);
+  border: 1px solid var(--gold);
+  color: var(--ink);
+  box-shadow: 0 12px 60px #000a;
+  font: 14px/1.5 var(--sans);
+}
+#noesis-dev-panel[hidden] { display: none; }
+#noesis-dev-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f5c56b40;
+  color: var(--gold);
+}
+#noesis-dev-panel small { display: block; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+#noesis-dev-panel .dev-save-label { padding: 8px 16px; overflow-wrap: anywhere; }
+#noesis-dev-panel nav { display: flex; gap: 4px; padding: 0 12px 10px; }
+#noesis-dev-panel button {
+  padding: 8px 10px;
+  background: #142039;
+  color: var(--ink);
+  border: 1px solid #64748b80;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#noesis-dev-panel button:hover, #noesis-dev-panel button.active { border-color: var(--gold); color: var(--gold); }
+#noesis-dev-panel button:disabled { opacity: .4; cursor: default; }
+#noesis-dev-panel nav button { flex: 1; min-width: 0; padding: 6px 3px; }
+#noesis-dev-panel .dev-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 16px 16px; }
+#noesis-dev-panel label { display: block; margin: 10px 0; color: #bac7db; font-size: 12px; }
+#noesis-dev-panel input, #noesis-dev-panel select, #noesis-dev-panel textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+  padding: 8px;
+  background: #060d1d;
+  border: 1px solid #64748b70;
+  color: var(--ink);
+  font: 13px var(--sans);
+}
+#noesis-dev-panel textarea { resize: vertical; font-family: ui-monospace, Consolas, monospace; }
+#noesis-dev-panel :focus-visible, #noesis-dev-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#noesis-dev-panel p { font-size: 12px; overflow-wrap: anywhere; }
+#noesis-dev-panel .dev-hint { color: var(--muted); }
+#noesis-dev-panel .dev-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+#noesis-dev-panel .dev-buttons button { flex: 1; }
+#noesis-dev-panel .dev-scene-grid { display: grid; grid-template-columns: 1fr 1fr; }
+#noesis-dev-panel .dev-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+#noesis-dev-panel .dev-form { border-bottom: 1px solid #64748b30; padding-bottom: 12px; }
+#noesis-dev-panel .dev-question { font-size: 13px; padding: 12px; border: 1px solid #64748b50; overflow-wrap: anywhere; }
+#noesis-dev-panel .dev-question ol { padding-left: 22px; margin: 10px 0; }
+#noesis-dev-panel .dev-answer { color: var(--emerald); }
+#noesis-dev-panel .dev-status { min-height: 30px; padding: 6px 16px; color: var(--gold); border-top: 1px solid #64748b40; font-size: 12px; }
+@media (max-width: 768px) {
+  #noesis-dev-toggle { top: 74px; right: 8px; }
+  #noesis-dev-panel { top: auto; right: 0; bottom: 0; width: 100%; height: min(70dvh, 640px); padding-bottom: env(safe-area-inset-bottom); }
+}

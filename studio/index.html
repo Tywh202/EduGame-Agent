@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><script src="/EduGame-Agent/runtime/bridge.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123f43" />
+    <meta name="description" content="把课件变成有来源的配对练习，再根据自己的学习记录复习。" />
+    <title>EduGame Agent 学习配对工作室</title>
+    <link rel="icon" href="/EduGame-Agent/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/EduGame-Agent/styles.css" />
+    <link rel="stylesheet" href="/EduGame-Agent/tool-activity.css" />
+    <link rel="stylesheet" href="/EduGame-Agent/study/study.css" />
+    <link rel="stylesheet" href="/EduGame-Agent/matching/arena.css" />
+    <script type="module" src="/EduGame-Agent/js/app.js"></script>
+  <link rel="stylesheet" href="/EduGame-Agent/fonts/type.css">
+</head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header">
+      <a class="brand" href="/EduGame-Agent/" aria-label="EduGame Agent 游戏选择"
+        ><span class="brand-mark" aria-hidden="true">E<span>↔</span>G</span
+        ><span>EduGame <span class="brand-two">Agent</span><small>学习配对工作室</small></span></a
+      >
+      <nav aria-label="学习流程" class="steps">
+        <a href="#create" data-route="create"><span>1</span>创建练习</a>
+        <a href="#play" data-route="play"><span>2</span>投篮训练</a>
+        <a href="#report" data-route="report"><span>3</span>学习报告</a>
+      </nav>
+      <div class="studio-shortcuts"><a class="expedition-link" data-route="games" href="/EduGame-Agent/">选择游戏</a>
+      <button id="studio-language" class="language-button" type="button" lang="en">English</button>
+      <button id="mode-button" class="mode-button" type="button" aria-haspopup="dialog">
+        连接中
+      </button></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="global-error" class="error-banner" role="alert" hidden>
+        <div>
+          <strong>请检查本次操作</strong>
+          <p id="error-message"></p>
+        </div>
+        <button id="retry-global" type="button" class="button small">重试</button
+        ><button id="dismiss-error" type="button" class="icon-button" aria-label="关闭提示">
+          ×
+        </button>
+      </div>
+      <section id="game-library" class="game-library" aria-labelledby="games-title">
+        <h2 id="games-title" tabindex="-1">选择游戏</h2>
+        <div class="game-shelf">
+          <div class="game-slot">
+            <a class="game-tile game-court" data-game="court" href="#create">
+              <img src="/EduGame-Agent/matching/court-preview.webp" alt="" width="640" height="360" />
+              <span class="game-caption"><strong>投篮配对</strong><small>瞄准写着答案的篮筐</small></span>
+            </a>
+            <button type="button" class="tile-preview" data-preview="court" aria-controls="game-spotlight" aria-label="预览投篮配对横幅">预览</button>
+          </div>
+          <div class="game-slot game-editions">
+            <a id="launch-chronicle" data-game="lantern" class="game-tile game-lantern" href="/EduGame-Agent/rpg/chronicle.html">
+              <img src="/EduGame-Agent/rpg/chronicle/cover.webp" alt="" width="640" height="360" />
+              <span class="game-caption"><small>重制版</small><strong>灯路远征</strong></span>
+            </a>
+            <button type="button" class="tile-preview" data-preview="lantern" aria-controls="game-spotlight" aria-label="预览灯路远征横幅">预览</button>
+            <details id="classic-edition"><summary>其他版本</summary><a href="/EduGame-Agent/rpg/">进入灯路远征原版</a></details>
+          </div>
+          <div class="game-slot">
+            <a class="game-tile game-matrix" data-game="matrix" href="/EduGame-Agent/rpg/noesis/">
+              <img src="/EduGame-Agent/rpg/noesis/assets/cmd-lumina.png" alt="" width="640" height="360" />
+              <span class="game-caption"><strong>智域矩阵</strong><small>在知识星图上组队迎战</small></span>
+            </a>
+            <button type="button" class="tile-preview" data-preview="matrix" aria-controls="game-spotlight" aria-label="预览智域矩阵横幅">预览</button>
+          </div>
+        </div>
+      </section>
+      <section id="page-create" class="page" aria-labelledby="create-title">
+        <div id="game-spotlight" data-game="court">
+          <div class="studio-hero" data-panel="court">
+            <div class="studio-lead">
+              <h1 id="create-title" tabindex="-1">把课件带进<br /><em>篮球场。</em></h1>
+              <p>
+                先试四球热身，或上传自己的课程资料。<br />拿起写着题目的球，投向与你的答案相符的篮筐。
+              </p>
+              <div class="hero-actions">
+                <button id="warmup-button" class="button primary" type="button">
+                  直接上场 <span aria-hidden="true">→</span></button
+                ><a class="hero-link" href="#upload-panel" id="go-upload">使用自己的资料 ↓</a>
+              </div>
+            </div>
+            <figure class="hero-figure">
+              <img src="/EduGame-Agent/matching/court-preview.webp" alt="第一人称视角下的篮球训练馆，篮板上显示着本轮可选的答案" />
+            </figure>
+          </div>
+          <section class="rpg-banner lantern-banner" data-panel="lantern" aria-labelledby="lantern-banner-title" hidden>
+            <div class="banner-copy">
+              <h2 id="lantern-banner-title">灯路远征</h2>
+              <p>带上课件手札，乘矿车穿过五道岔口，到龙宫迎战龙王。</p>
+              <a class="button" href="/EduGame-Agent/rpg/chronicle.html">进入远征</a>
+            </div>
+          </section>
+          <section class="rpg-banner matrix-banner" data-panel="matrix" aria-labelledby="matrix-banner-title" hidden>
+            <div class="matrix-orbits" aria-hidden="true"></div>
+            <div class="banner-copy">
+              <h2 id="matrix-banner-title">智域矩阵</h2>
+              <p>在星图上选一个知识点，读懂知识卡，带上同伴挑战首领。</p>
+              <a class="button" href="/EduGame-Agent/rpg/noesis/">探索星图</a>
+            </div>
+            <img class="matrix-guide" src="/EduGame-Agent/rpg/noesis/assets/cmd-lumina.png" alt="" />
+          </section>
+        </div>
+        <div id="court-workspace" class="create-grid">
+          <div class="create-inputs">
+            <section id="upload-panel" class="panel" aria-labelledby="material-title">
+              <div class="panel-heading"><h2 id="material-title">学习资料</h2></div>
+              <div id="drop-zone" class="drop-zone">
+                <span class="upload-symbol" aria-hidden="true">↥</span
+                ><strong>把一份课件拖到这里</strong>
+                <p id="upload-types">支持文档和图片</p>
+                <label class="button secondary file-label" for="material-file">选择文件</label
+                ><input
+                  id="material-file"
+                  class="visually-hidden"
+                  type="file"
+                  accept=".pdf,.txt,.md,.docx,.pptx,.png,.jpg,.jpeg"
+                  aria-describedby="upload-types"
+                />
+              </div>
+              <div id="selected-file" class="selected-file" hidden>
+                <div><strong id="file-name"></strong><small id="file-size"></small></div>
+                <button id="remove-file" class="text-button" type="button">移除</button>
+              </div>
+              <div id="pdf-options" class="field" hidden>
+                <label for="pdf-pages">指定 PDF 页码</label
+                ><input
+                  id="pdf-pages"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="例如 1,3-5"
+                  aria-describedby="page-help"
+                /><small id="page-help">页码从 1 开始，最多选 10 页。留空使用默认范围。</small>
+              </div>
+              <details id="file-preview" class="preview-details" hidden>
+                <summary>预览文字</summary>
+                <div id="preview-content"></div>
+              </details>
+              <button id="sample-button" hidden class="text-button" type="button">用细胞讲义试一轮</button>
+              <p class="privacy-note" id="privacy-note"></p>
+              <a id="vision-example" class="text-button" href="/EduGame-Agent/examples/campus-printing.pdf" download hidden>下载校园打印图文示例（PDF）</a>
+            </section>
+            <section class="panel" aria-labelledby="preferences-title">
+              <div class="panel-heading"><h2 id="preferences-title">练习设置</h2></div>
+              <form id="preferences-form">
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="learner-level">学习水平</label
+                    ><select id="learner-level">
+                      <option value="beginner">刚接触这门课</option>
+                      <option value="familiar">已经有基础</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="learning-goal">练习目标</label
+                    ><select id="learning-goal">
+                      <option value="recognize">认识概念</option>
+                      <option value="distinguish">区分易混概念</option>
+                      <option value="preview">课前预习</option>
+                      <option value="review">课后复习</option>
+                      <option value="classroom">课堂练习</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="difficulty">难度</label
+                    ><select id="difficulty">
+                      <option value="easy">基础</option>
+                      <option value="medium" selected>标准</option>
+                      <option value="hard">挑战</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="pair-count">期望题量</label
+                    ><select id="pair-count">
+                      <option value="2">2 对</option>
+                      <option value="4">4 对</option>
+                      <option value="6" selected>6 对</option>
+                      <option value="8">8 对</option>
+                      <option value="12">12 对</option>
+                    </select>
+                  </div>
+                </div>
+                <label class="checkbox-label"
+                  ><input id="timer-enabled" type="checkbox" />限时练习</label
+                >
+                <div id="timer-options" class="field" hidden>
+                  <label for="time-limit">本轮时长</label
+                  ><select id="time-limit">
+                    <option value="120">2 分钟</option>
+                    <option value="180" selected>3 分钟</option>
+                    <option value="300">5 分钟</option>
+                  </select>
+                </div>
+                <button id="analyze-button" class="button primary full-width" type="submit">
+                  分析资料并推荐方案 →
+                </button>
+              </form>
+            </section>
+          </div>
+          <div class="create-output">
+            <section class="panel workflow-panel" aria-labelledby="workflow-title">
+              <div class="panel-heading">
+                <h2 id="workflow-title">制作进度</h2>
+                <span id="state-tag" class="tag">等待选材</span>
+              </div>
+              <ol id="workflow-steps" class="workflow-steps">
+                <li data-step="material">
+                  <span>1</span>
+                  <div><strong>读懂课件</strong><small>提取知识点，标出原始出处</small></div>
+                </li>
+                <li data-step="plan">
+                  <span>2</span>
+                  <div><strong>确认练习范围</strong><small>挑选这一轮想练的知识点</small></div>
+                </li>
+                <li data-step="generate">
+                  <span>3</span>
+                  <div><strong>布置球场</strong><small>校验配对关系、数量和来源</small></div>
+                </li>
+                <li data-step="ready">
+                  <span>4</span>
+                  <div><strong>开始练习</strong><small>投完看报告，回场再练薄弱点</small></div>
+                </li>
+              </ol>
+              <p id="job-status" role="status">请选择课件或试用示例。</p>
+            </section>
+            <div id="studio-activity"></div>
+            <section id="plan-panel" class="panel plan-panel" aria-labelledby="plan-title" hidden>
+              <h2 id="plan-title">推荐练习方案</h2>
+              <p id="plan-rationale"></p>
+              <div id="plan-summary" class="plan-summary"></div>
+              <fieldset class="choice-set">
+                <legend>选择本轮知识点（2 至 12 个）</legend>
+                <div id="plan-choices"></div>
+              </fieldset>
+              <label class="field" for="plan-difficulty"
+                >本轮难度<select id="plan-difficulty">
+                  <option value="easy">基础</option>
+                  <option value="medium">标准</option>
+                  <option value="hard">挑战</option>
+                </select></label
+              >
+              <p id="plan-warnings" class="muted"></p>
+              <label class="checkbox-label"
+                ><input id="confirm-plan" type="checkbox" />我已核对本轮知识点与练习设置</label
+              ><button
+                id="generate-button"
+                type="button"
+                class="button primary full-width"
+                disabled
+              >
+                确认方案并生成游戏 →
+              </button>
+            </section>
+            <section id="ready-panel" class="panel ready-panel" hidden>
+              <span class="ready-check" aria-hidden="true">✓</span>
+              <div>
+                <h2>球场已就绪</h2>
+                <p id="ready-description"></p>
+                <a id="course-court-link" class="text-button" target="_blank" rel="noopener">打开独立球场 ↗</a>
+                <button id="start-button" type="button" class="button primary">进入球场 →</button>
+              </div>
+            </section>
+            <section id="knowledge-panel" class="panel" aria-labelledby="knowledge-title" hidden>
+              <div class="panel-heading">
+                <h2 id="knowledge-title">知识点与出处</h2>
+                <span id="knowledge-count" class="tag"></span>
+              </div>
+              <div id="knowledge-warnings"></div>
+              <div id="knowledge-list" class="knowledge-list"></div>
+            </section>
+            <details class="panel tool-details" hidden>
+              <summary>查看工具调用记录</summary>
+              <p id="trace-note" class="muted"></p>
+              <ol id="tool-log" class="tool-log"></ol>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="page-play" class="page court-page" aria-labelledby="play-title" hidden>
+        <div id="court-stage" class="court-stage"></div>
+        <header class="court-top">
+          <div class="court-identity">
+            <span class="court-mark" aria-hidden="true">↗</span>
+            <div><strong data-court-copy="arena"></strong><h1 id="play-title" tabindex="-1"></h1></div>
+          </div>
+          <div class="court-board" aria-live="off">
+            <div><small data-court-copy="made"></small><strong id="play-progress">0 / 0</strong></div>
+            <div><small id="time-label">已用时间</small><strong id="play-time">00:00</strong></div>
+          </div>
+          <nav class="court-nav" aria-label="球场菜单">
+            <button type="button" id="court-language"></button>
+            <button type="button" id="court-menu" aria-haspopup="dialog" data-court-copy="menu"></button>
+          </nav>
+        </header>
+        <div id="court-loading" role="status" class="court-loading" hidden></div>
+        <div id="court-signal" role="status" class="court-signal" hidden></div>
+        <section class="court-dock" aria-label="投篮操作">
+          <div class="court-ball-note">
+            <div class="court-row"><span class="court-eyebrow" data-court-copy="held"></span><button id="court-balls" type="button" disabled data-court-copy="changeBall" aria-haspopup="dialog"></button></div>
+            <div id="court-ball-text" class="court-note-text"></div>
+          </div>
+          <div class="court-throw">
+            <span class="court-power" aria-hidden="true"><i id="court-power-fill"></i></span>
+            <button type="button" id="court-release" data-court-copy="throw"></button>
+            <button type="button" id="court-assist" data-court-copy="assist"></button>
+          </div>
+          <div class="court-aim-note">
+            <div class="court-row"><span class="court-eyebrow" id="court-aim-title"></span><button id="court-targets" type="button" disabled aria-haspopup="dialog" data-court-copy="boards"></button></div>
+            <div id="court-target-text" class="court-note-text"></div>
+          </div>
+        </section>
+        <div id="court-quick">
+          <button id="hint-button" type="button" disabled data-court-copy="hint"></button>
+          <button id="court-notes" type="button" aria-haspopup="dialog" data-court-copy="replay"></button>
+          <button id="finish-button" type="button" data-court-copy="finish"></button>
+        </div>
+        <aside id="attempt-retry" class="court-retry" hidden>
+          <p id="selection-status" role="status"></p>
+          <button id="retry-attempt-button" type="button" data-court-copy="retry"></button>
+          <button id="sync-session-button" type="button" data-court-copy="sync"></button>
+        </aside>
+        <dialog id="court-picker" aria-labelledby="court-picker-title" class="court-dialog">
+          <header><h2 id="court-picker-title"></h2><button type="button" class="court-close" data-court-close>×</button></header>
+          <div id="court-choices" class="court-choices"></div>
+        </dialog>
+        <dialog id="court-log" aria-labelledby="court-log-title" class="court-dialog">
+          <header><h2 id="court-log-title" data-court-copy="replay"></h2><button type="button" class="court-close" data-court-close>×</button></header>
+          <div id="hint-content" class="court-log-content" hidden></div>
+          <div id="attempt-feedback" class="court-log-content"></div>
+        </dialog>
+        <dialog id="court-settings" aria-labelledby="court-settings-title" class="court-dialog">
+          <header><h2 id="court-settings-title" data-court-copy="menu"></h2><button type="button" class="court-close" data-court-close>×</button></header>
+          <p id="court-help"></p>
+          <button type="button" id="court-sound" aria-pressed="true"></button>
+          <dl class="court-metrics"><div><dt data-court-copy="wrong"></dt><dd id="play-errors">0</dd></div><div><dt data-court-copy="hints"></dt><dd id="play-hints">0</dd></div></dl>
+          <div class="court-settings-actions"><button id="restart-button" type="button" data-court-copy="restart"></button><a id="court-exit" href="#create" data-court-copy="exit"></a></div>
+        </dialog>
+      </section>
+      <section id="page-report" class="page" aria-labelledby="report-title" hidden>
+        <div class="page-heading compact">
+          <div>
+            <h1 id="report-title" tabindex="-1">本轮<span>学习报告</span></h1>
+            <p id="report-subtitle" class="lede"></p>
+          </div>
+          <button id="export-report" class="button secondary" type="button">下载报告 ↓</button>
+        </div>
+        <div id="report-content"></div>
+        <div id="report-activity"></div>
+        <div class="report-actions">
+          <button id="practice-button" type="button" class="button primary">再练薄弱知识点 →</button
+          ><button id="report-restart" type="button" class="button secondary">回球场再投一轮</button
+          ><button id="new-material" type="button" class="text-button">换一份资料</button>
+        </div>
+      </section>
+      <section id="empty-page" class="panel empty-page" hidden>
+        <h1 id="empty-title" tabindex="-1">等待创建练习</h1>
+        <p id="empty-message"></p>
+        <a class="button secondary" href="#create">去创建练习 →</a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>EduGame Agent</span>
+      <div>
+        <button id="privacy-button" class="text-button" type="button">资料与隐私</button
+        ><button id="clear-data-button" class="text-button" type="button">清理本次记录</button>
+      </div>
+    </footer>
+    <dialog id="privacy-dialog">
+      <div class="dialog-heading">
+        <h2>资料与隐私</h2>
+        <button class="icon-button" data-close-dialog type="button" aria-label="关闭">×</button>
+      </div>
+      <p id="privacy-detail"></p>
+      <p>
+        学习资料和会话数据保存在服务端。浏览器保存本轮练习的引用，供刷新后继续。可在下方管理这台浏览器上传的资料。
+      </p>
+      <h3>本机资料</h3>
+      <ul id="saved-materials" class="saved-materials"></ul>
+    </dialog>
+    <dialog id="confirm-dialog">
+      <div class="dialog-heading">
+        <h2 id="dialog-title"></h2>
+        <button class="icon-button" data-close-dialog type="button" aria-label="关闭">×</button>
+      </div>
+      <p id="dialog-message"></p>
+      <div class="dialog-actions">
+        <button id="cancel-dialog" class="button secondary" type="button">取消</button
+        ><button id="confirm-dialog-action" class="button primary" type="button">确认</button>
+      </div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>

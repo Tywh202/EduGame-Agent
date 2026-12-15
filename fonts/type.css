@@ -1,0 +1,8 @@
+/* Self-hosted variable fonts. The small entry-page set also covers Course Studio. */
+@font-face{font-family:ArcadeLatin;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:ArcadeText;src:url(text.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:ArcadeGames;src:url(games.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:LanternInk;src:url(ink.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:LanternBook;src:url(book.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ui-type:ArcadeLatin,ArcadeText,ArcadeGames,sans-serif;font-optical-sizing:auto}
+

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>EduGame Agent | AIE1903 学习游戏</title>
+  <meta name="description" content="AIE1903 人工智能探索。在线试玩灯路远征、投篮配对和智域矩阵，或用自己的课件生成练习。">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./rpg/chronicle/cover.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="./fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./fonts/text.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./fonts/ink.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts/type.css">
+  <link rel="stylesheet" href="./home.css">
+  <script src="./home.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.55"/><path d="M9.4 7.65c0-.35.34-.54.64-.36l7 4.34a.43.43 0 0 1 0 .74l-7 4.34a.42.42 0 0 1-.64-.36z" fill="currentColor"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header>
+  <nav class="nav wrap" aria-label="主导航" data-label="Main navigation">
+    <a class="brand" href="#top"><img src="mark.svg" alt="" width="26" height="26">EduGame Agent</a>
+    <div id="links">
+      <a href="#chronicle" data-en="The Lantern Road">灯路远征</a>
+      <a href="#court" data-en="Basketball">投篮配对</a>
+      <a href="#matrix" data-en="Noesis Matrix">智域矩阵</a>
+      <a href="./course/" data-en="Course Studio">课件工坊</a>
+      <a href="https://github.com/rat-prince318/learning2game" target="_blank" rel="noopener"><span data-en="Source code">项目源码</span><svg><use href="#out"/></svg></a>
+    </div>
+    <button type="button" id="lang"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.4" ry="9.6"/><path d="M2.4 12h19.2"/></svg><span>English</span></button>
+    <button id="toggle" type="button" aria-label="导航菜单" data-label="Menu" aria-controls="links" aria-expanded="false"><span></span><span></span></button>
+  </nav>
+</header>
+<main>
+  <div class="ribbon">
+    <span data-en="AIE1903 Exploring Artificial Intelligence">AIE1903 人工智能探索</span>
+    <button data-video="class"><span data-en="Watch the class demo">观看课堂演示</span><svg><use href="#play"/></svg></button>
+  </div>
+  <section class="hero" id="chronicle" aria-labelledby="feature-title" data-scene="story">
+    <div class="artwork" aria-hidden="true">
+      <img class="scene story active" src="./rpg/chronicle/cover.webp" alt="" fetchpriority="high">
+      <img class="scene mine" src="./rpg/chronicle/stage-art/mine.webp" alt="" loading="lazy">
+      <div class="scene boss"><img class="king" src="./rpg/chronicle/dragon-graycrown.webp" alt="" loading="lazy"></div>
+      <div class="sparks"></div>
+    </div>
+    <div class="hero-inner wrap" aria-live="polite" aria-atomic="true">
+      <p class="eyebrow" id="edition">重制版</p>
+      <h1 id="feature-title">灯路远征</h1>
+      <p class="lede" id="feature-desc">沿途收集知识手记，闯过龙王的试炼。</p>
+      <div class="actions">
+        <a id="start" class="pill" href="./rpg/chronicle.html?lang=zh">开始试玩</a>
+        <button class="pill ghost" data-video="chronicle"><span data-en="Watch trailer">观看预告片</span><svg><use href="#play"/></svg></button>
+      </div>
+    </div>
+    <div class="switcher" role="group" aria-label="选择试玩章节" data-label="Choose a chapter">
+      <button data-scene="story" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M2 5q5-2.2 10 .6Q17 2.8 22 5v15q-5-2.4-10-.1Q7 17.6 2 20zM12 5.6v14.3"/></svg>
+        <span data-en="Full story">完整故事</span>
+      </button>
+      <button data-scene="mine" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M2 7h20M3 7l2.5 9h13L21 7M5 6.6 8 3l4 2 3-3 4 4.6M2 22h20"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="19" r="2"/></svg>
+        <span data-en="Minecart">矿车飞驰</span>
+      </button>
+      <button data-scene="boss" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="m7 17 4-4m2-2 8-8v4l-6 6M3 21l3-3m-2-4 6 6m7-3L3 3v4l12 12M21 21l-3-3m2-4-6 6"/></svg>
+        <span data-en="Final duel">龙王决战</span>
+      </button>
+    </div>
+  </section>
+  <div class="twins">
+    <section id="court" class="showcase" aria-labelledby="hoops-title">
+      <div class="intro">
+        <h2 id="hoops-title" data-en="Basketball Matching">投篮配对</h2>
+        <p data-en="Four hoops. Shoot for the right answer.">四个篮筐，把球投向正确答案。</p>
+        <div class="actions">
+          <a class="pill" id="warmup" href="./studio/?court=5ed88636781351b0923441dd9b857879#play" data-en="Play now">直接上场</a>
+          <button class="watch" data-video="court"><span data-en="See gameplay">观看实机</span><svg><use href="#play"/></svg></button>
+        </div>
+      </div>
+      <img class="ball" alt="" src="./basketball.webp">
+    </section>
+    <section id="matrix" class="showcase" aria-labelledby="matrix-title">
+      <div class="cosmos" aria-hidden="true"><div class="stars"></div><div class="rings"><i></i><i></i><i></i></div></div>
+      <div class="intro">
+        <h2 id="matrix-title" data-en="Noesis Matrix">智域矩阵</h2>
+        <p data-en="Choose a topic, build a team and battle for the stars.">在星图上选知识点，组队挑战守卫。</p>
+        <div class="actions">
+          <a class="pill" href="./rpg/noesis/?lang=zh" data-local data-en="Explore map">探索星图</a>
+          <button class="watch" data-video="matrix"><span data-en="See gameplay">观看实机</span><svg><use href="#play"/></svg></button>
+        </div>
+      </div>
+      <div class="party" aria-hidden="true">
+        <img class="blue" src="./rpg/noesis/assets/cmd-axiom.png" alt="" loading="lazy">
+        <img class="red" src="./rpg/noesis/assets/cmd-arbiter.png" alt="" loading="lazy">
+        <img class="white" src="./rpg/noesis/assets/cmd-lumina.png" alt="" loading="lazy">
+      </div>
+    </section>
+  </div>
+  <section id="studio" class="studio" aria-labelledby="studio-title">
+    <div class="wrap studio-inner">
+      <div>
+        <span class="kicker" data-en="Course Studio">课件工坊</span>
+        <h2 id="studio-title" data-en="Play your own course.">把课件变成游戏。</h2>
+        <p data-en="Bring a handout or paste your notes. Build a practice game with local tools, or connect an AI model to write questions.">导入讲义或粘贴笔记，就能在浏览器里制作练习。也可以接入自己的 AI 模型出题。</p>
+        <div class="actions">
+          <a class="pill" href="./course/" data-en="Create a game">用我的课件</a>
+          <button class="watch" data-video="tools"><span data-en="Watch the agent">查看工具调用演示</span><svg><use href="#play"/></svg></button>
+        </div>
+      </div>
+      <div class="papers" aria-hidden="true">
+        <div class="file one">PPTX<div></div></div>
+        <div class="file two">DOCX<div></div></div>
+        <div class="file three">PDF<svg viewBox="0 0 144 98" fill="none" stroke="currentColor" stroke-linecap="round">
+          <path d="M9 89h129M18 8v84m67-3h.1m-12-4v8m52-8v8" stroke-width="1.6" opacity=".72"/>
+          <path d="M18 84Q70 -54 125 84" stroke-width="3.2"/><path d="M71 17v71" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <circle cx="71" cy="15.5" r="5" fill="currentColor"/><circle cx="125" cy="84" r="4" fill="currentColor"/></svg>
+          <span>v = v₀ + at</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="original" aria-labelledby="first">
+    <div class="wrap">
+      <h2 id="first" data-en="The Lantern Road">灯路远征</h2>
+      <p data-en="Original edition">原版</p>
+      <div class="actions"><a class="pill" href="./rpg/?lang=zh" data-local data-en="Play original">试玩原版</a><button class="pill ghost" data-video="original"><span data-en="See gameplay">观看实机</span><svg><use href="#play"/></svg></button></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p data-en="For the full experience, use a desktop browser with WebGL. Game saves stay in this browser.">建议使用支持 WebGL 的桌面浏览器。进度保存在当前浏览器中。</p>
+  <div class="credits"><span>EduGame Agent &nbsp; | &nbsp; AIE1903</span>
+    <a id="manual" href="https://github.com/rat-prince318/learning2game#readme" target="_blank" rel="noopener"><span data-en="Project guide">项目说明</span><svg><use href="#out"/></svg></a>
+    <a href="#top" data-en="Back to top">回到顶部</a></div></div>
+</footer>
+<dialog id="cinema" aria-labelledby="film-name">
+  <div class="player"><div class="player-heading"><strong id="film-name"></strong><button id="close" aria-label="关闭视频" data-label="Close video"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div>
+    <video controls playsinline preload="none"></video>
+    <p id="media-error" hidden data-en="Playback failed. Close the player and try again.">视频加载失败，请关闭播放器后重试。</p>
+  </div>
+</dialog>
+</body>
+</html>

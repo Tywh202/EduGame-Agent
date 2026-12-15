@@ -1,0 +1,297 @@
+{
+  "title": {
+    "title": "Ishikari Lore",
+    "isrc": "USUAN1100192",
+    "seconds": 67.317
+  },
+  "in1": {
+    "title": "Village Dawn",
+    "isrc": "USUAN1100025",
+    "seconds": 45.15
+  },
+  "s72": {
+    "title": "Decline",
+    "isrc": "USUAN1300016",
+    "seconds": 60.0
+  },
+  "s149": {
+    "title": "Court of the Queen",
+    "isrc": "USUAN1100728",
+    "seconds": 60.632
+  },
+  "s207": {
+    "title": "Temple of the Manes",
+    "isrc": "USUAN1100053",
+    "seconds": 66.667
+  },
+  "out1": {
+    "title": "Crossing the Divide",
+    "isrc": "USUAN1400034",
+    "seconds": 43.944
+  },
+  "in2": {
+    "title": "Ripples",
+    "isrc": "USUAN1100691",
+    "seconds": 42.105
+  },
+  "s287": {
+    "title": "Cattails",
+    "isrc": "USUAN1100743",
+    "seconds": 59.221
+  },
+  "s408": {
+    "title": "Myst on the Moor",
+    "isrc": "USUAN1600007",
+    "seconds": 57.931
+  },
+  "s423": {
+    "title": "Lord of the Land",
+    "isrc": "USUAN1400022",
+    "seconds": 55.714
+  },
+  "out2": {
+    "title": "Teller of the Tales",
+    "isrc": "USUAN1400020",
+    "seconds": 46.154
+  },
+  "in3": {
+    "title": "Heavy Interlude",
+    "isrc": "USUAN1100515",
+    "seconds": 43.2
+  },
+  "s457": {
+    "title": "Firesong",
+    "isrc": "USUAN1100598",
+    "seconds": 56.774
+  },
+  "s557": {
+    "title": "Thunder Dreams",
+    "isrc": "USUAN1200063",
+    "seconds": 59.15
+  },
+  "out3": {
+    "title": "Floating Cities",
+    "isrc": "USUAN1600018",
+    "seconds": 46.0
+  },
+  "in4": {
+    "title": "Guzheng City",
+    "isrc": "USUAN2100001",
+    "seconds": 46.154
+  },
+  "s588": {
+    "title": "Suonatore di Liuto",
+    "isrc": "USUAN1400023",
+    "seconds": 54.857
+  },
+  "s716": {
+    "title": "Folk Round",
+    "isrc": "USUAN1100357",
+    "seconds": 56.327
+  },
+  "out4": {
+    "title": "Senbazuru",
+    "isrc": "USUAN1100821",
+    "seconds": 45.0
+  },
+  "in5": {
+    "title": "Almost in F",
+    "isrc": "USUAN1100394",
+    "seconds": 45.15
+  },
+  "s743": {
+    "title": "Comfortable Mystery",
+    "isrc": "USUAN1100287",
+    "seconds": 59.077
+  },
+  "out5": {
+    "title": "Sovereign Quarter",
+    "isrc": "USUAN1100454",
+    "seconds": 48.44
+  },
+  "in6": {
+    "title": "Frost Waltz",
+    "isrc": "USUAN1100516",
+    "seconds": 48.485
+  },
+  "s888": {
+    "title": "The Snow Queen",
+    "isrc": "USUAN1100872",
+    "seconds": 62.5
+  },
+  "s923": {
+    "title": "Thunderbird",
+    "isrc": "USUAN1600017",
+    "seconds": 59.15
+  },
+  "out6": {
+    "title": "Finding Movement",
+    "isrc": "USUAN1100693",
+    "seconds": 44.571
+  },
+  "in7": {
+    "title": "Village Consort",
+    "isrc": "USUAN1700007",
+    "seconds": 45.474
+  },
+  "s1030": {
+    "title": "Thatched Villagers",
+    "isrc": "USUAN1100720",
+    "seconds": 55.579
+  },
+  "s1061": {
+    "title": "Shenyang",
+    "isrc": "USUAN1600066",
+    "seconds": 70.154
+  },
+  "s1086": {
+    "title": "Fluffing a Duck",
+    "isrc": "USUAN1100768",
+    "seconds": 45.246
+  },
+  "s1142": {
+    "title": "The Britons",
+    "isrc": "USUAN2600004",
+    "seconds": 65.333
+  },
+  "s1313": {
+    "title": "Eastern Thought",
+    "isrc": "USUAN1100682",
+    "seconds": 58.776
+  },
+  "out7": {
+    "title": "Lost Frontier",
+    "isrc": "USUAN1300039",
+    "seconds": 53.15
+  },
+  "in8": {
+    "title": "Crusade",
+    "isrc": "USUAN1100884",
+    "seconds": 45.843
+  },
+  "s1472": {
+    "title": "Constancy Part One",
+    "isrc": "USUAN1100775",
+    "seconds": 50.625
+  },
+  "s1524": {
+    "title": "Gloom Horizon",
+    "isrc": "USUAN1100813",
+    "seconds": 57.6
+  },
+  "s1549": {
+    "title": "Dragon and Toast",
+    "isrc": "USUAN1100251",
+    "seconds": 69.6
+  },
+  "s1586": {
+    "title": "Grave Matters",
+    "isrc": "USUAN1100215",
+    "seconds": 63.15
+  },
+  "s1613": {
+    "title": "Wounded",
+    "isrc": "USUAN1100586",
+    "seconds": 52.8
+  },
+  "s1708": {
+    "title": "Heartbreaking",
+    "isrc": "USUAN1100208",
+    "seconds": 56.667
+  },
+  "s1781": {
+    "title": "Despair and Triumph",
+    "isrc": "USUAN1400012",
+    "seconds": 55.814
+  },
+  "s1826": {
+    "title": "Dark Times",
+    "isrc": "USUAN1100747",
+    "seconds": 55.0
+  },
+  "s1867": {
+    "title": "Dreams Become Real",
+    "isrc": "USUAN1500027",
+    "seconds": 56.0
+  },
+  "s1935": {
+    "title": "Reunited",
+    "isrc": "USUAN1200068",
+    "seconds": 60.0
+  },
+  "s1993": {
+    "title": "Lasting Hope",
+    "isrc": "USUAN1100178",
+    "seconds": 69.6
+  },
+  "b-sword": {
+    "title": "Constancy Part Three",
+    "isrc": "USUAN1100774",
+    "seconds": 50.909
+  },
+  "b-reef": {
+    "title": "Exotic Battle",
+    "isrc": "USUAN1100451",
+    "seconds": 61.935
+  },
+  "b-ridge": {
+    "title": "Prelude and Action",
+    "isrc": "USUAN1100887",
+    "seconds": 60.0
+  },
+  "b-mine": {
+    "title": "Stoneworld Battle",
+    "isrc": "USUAN1100352",
+    "seconds": 61.091
+  },
+  "cart": {
+    "title": "The Descent",
+    "isrc": "USUAN1200094",
+    "seconds": 74.563
+  },
+  "b-bracelet": {
+    "title": "Anguish",
+    "isrc": "USUAN1400047",
+    "seconds": 53.333
+  },
+  "b-grove": {
+    "title": "Big Mojo",
+    "isrc": "USUAN1100306",
+    "seconds": 60.351
+  },
+  "b-archive": {
+    "title": "Comfortable Mystery 3",
+    "isrc": "USUAN1100536",
+    "seconds": 51.692
+  },
+  "b-snow": {
+    "title": "Constancy Part Two",
+    "isrc": "USUAN1100773",
+    "seconds": 48.0
+  },
+  "b-riddle": {
+    "title": "Frost Waltz (Alternate)",
+    "isrc": "USUAN1100531",
+    "seconds": 55.758
+  },
+  "b-patrol": {
+    "title": "Clash Defiant",
+    "isrc": "USUAN1600003",
+    "seconds": 69.176
+  },
+  "b-dragon": {
+    "title": "Five Armies",
+    "isrc": "USUAN1100875",
+    "seconds": 70.588
+  },
+  "b-dragon-2": {
+    "title": "Volatile Reaction",
+    "isrc": "USUAN1400039",
+    "seconds": 74.323
+  },
+  "b-dragon-3": {
+    "title": "Black Vortex",
+    "isrc": "USUAN1300037",
+    "seconds": 78.037
+  }
+}

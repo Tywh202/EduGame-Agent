@@ -1,0 +1,37 @@
+@import url('./palace.css');
+.chronicle-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #20343b;
+  color-scheme: dark;
+}
+.chronicle-stage-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.chronicle-stage .chronicle-stage-interact {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -100%);
+  min-height: 30px;
+  max-width: min(17rem,90%);
+  border: 1px solid #dcbd7c;
+  border-radius: 3px;
+  padding: 4px 10px;
+  color: #fff0c6;
+  background: #182424ed;
+  box-shadow: 0 2px 6px #0c14165c;
+  font: 600 clamp(12px,1.05vw,15px)/1.25 system-ui,sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chronicle-stage-interact:focus-visible {outline:2px solid #fff5ca;outline-offset:3px}
+.chronicle-stage-interact[hidden] {display:none}
+@media (pointer:coarse) {.chronicle-stage .chronicle-stage-interact {min-height:37px;}}

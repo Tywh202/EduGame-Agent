@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script src="/EduGame-Agent/runtime/bridge.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-en="Noesis Matrix | A tactical learning RPG">NOESIS MATRIX // 智域矩阵 — 全学科认知策略 RPG</title>
+  
+  
+  
+  <link rel="stylesheet" href="./fonts/game-fonts.css" />
+  <link rel="stylesheet" href="../../study/katex/katex.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./course-care.css" />
+  <link rel="stylesheet" href="../../tool-activity.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+<link rel="stylesheet" href="/EduGame-Agent/fonts/type.css">
+</head>
+<body data-view="onboarding" data-faction="lumina">
+  <!-- Layer 0: Real-Time 3D Two-Tier Orbital Stage -->
+  <canvas id="stage-canvas"></canvas>
+  <div class="vignette-layer"></div>
+
+  <!-- Layer 45: High-FPS Additive 2D Combat VFX Engine -->
+  <canvas id="vfx-canvas"></canvas>
+
+  <!-- Layer 65/70/80: Combat Popups, Cut-in Ultimate & Toast -->
+  <div id="fx-popups"></div>
+  <div id="cutin-overlay">
+    <div class="cutin-band">
+      <img id="cutin-img" src="./assets/cmd-lumina.png" alt="" />
+      <div class="cutin-text">
+        <div class="en" id="cutin-en">OVERDRIVE PROTOCOL</div>
+        <div class="cn" id="cutin-cn" data-en="Overdrive">临界裁决</div>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="chamfer-sm"></div>
+
+  <!-- ================= TOP TELEMETRY BAR ================= -->
+  <header id="top-bar">
+    <div class="top-left">
+      <div class="brand-hex">✦</div>
+      <div class="brand-meta">
+        <span class="cn" id="top-course-title" data-en="Noesis Matrix // AIE1903">智域矩阵 // AIE1903 全课程</span>
+        <span class="en" id="top-faction-sub">NOESIS MATRIX // LUMINA VANGUARD</span>
+      </div>
+    </div>
+    <div class="top-stats">
+      <div class="stat-pill chamfer-sm">
+        <span class="lbl" data-en="FACTION">学派</span>
+        <span class="val accent" id="hud-faction" data-en="Lumina Vanguard | Preview">启明先驱 | 预习流</span>
+      </div>
+      <div class="stat-pill chamfer-sm">
+        <span class="lbl" data-en="CREDITS">算力</span>
+        <span class="val gold" id="hud-credits">100</span>
+      </div>
+      <div class="stat-pill chamfer-sm">
+        <span class="lbl" data-en="POWER">战力</span>
+        <span class="val" id="hud-power">ATK 2 / HP 14</span>
+      </div>
+      <button class="btn-cyber ghost chamfer-sm" id="btn-top-rifts" data-en="Weakness rifts (0)">心魔裂隙 (0)</button>
+      <button class="btn-cyber ghost chamfer-sm" id="btn-top-sfx">音效开</button>
+      <button class="btn-cyber ghost chamfer-sm" id="btn-top-home" data-en="Change course">切换学派/课程</button>
+      <button type="button" class="btn-cyber ghost chamfer-sm" data-language>English</button>
+    </div>
+  </header>
+
+  <!-- ================= VIEW 1: ONBOARDING (FACTION & COURSE LAUNCHER) ================= -->
+  <section id="onboarding-view">
+    <div class="onboard-inner">
+      <div class="onboard-head">
+        <div>
+          <div class="kicker">NOESIS MATRIX // EDUGAME AGENT</div>
+          <h1 data-en="Choose your faction">《智域矩阵》选择你的认知学派</h1>
+          <p><span data-en="Choose how you want to study:">三大学派分别服务于</span> <strong data-en="preview, deep study or revision.">预习 / 精学 / 复习</strong> <span data-en="Each faction has its own commander, orbital base and signature move.">三种真实学习需求，拥有完全独立的指挥官、3D 基地架构与主动战术大招。</span></p>
+        </div>
+        <div class="onboard-links">
+          <button type="button" class="btn-cyber ghost chamfer-sm" data-language>English</button>
+          <a href="/EduGame-Agent/" class="btn-cyber ghost chamfer-sm" style="text-decoration:none;" data-en="← Back to home">← 返回首页</a>
+        </div>
+      </div>
+
+      <div class="faction-showcase-grid" id="onboarding-factions"></div>
+
+      <div class="onboard-footer chamfer">
+        <div class="onboard-footer-row">
+          <div class="source-toggle">
+            <span class="chip gold" data-en="Course source">课程星域来源</span>
+            <button class="btn-cyber chamfer-sm" id="btn-src-builtin" data-en="AIE1903 sample (6 sectors, 36 topics)">内置全课程：AIE1903（6大星域 36知识点）</button>
+            <label class="btn-cyber ghost chamfer-sm" for="onboard-file-input" style="cursor:pointer;" data-en="Upload your materials (PDF, PPTX, DOCX, MD or TXT)">
+              上传任意学科资料（PDF / PPTX / DOCX / MD / TXT）
+            </label>
+            <input id="onboard-file-input" type="file" accept=".pdf,.pptx,.docx,.txt,.md,.png,.jpg,.jpeg" multiple style="display:none;" />
+            <span id="onboard-upload-status" class="upload-inline-status"></span>
+          </div>
+          <button class="btn-cyber gold chamfer-sm" id="btn-launch-campaign" style="padding:12px 28px;font-size:15px;" data-en="Open sector map →">
+            接入智域战略总图 →
+          </button>
+        </div>
+        <div id="onboard-privacy"></div>
+        <div id="onboard-ingest-panel" class="ingest-panel hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 2 & 3: TWO-TIER 3D MAP HUD (MACRO & MESO) ================= -->
+  <div id="map-hud">
+    <!-- Meso Breadcrumb (Visible only inside a Chapter) -->
+    <div class="meso-breadcrumb chamfer-sm hidden" id="meso-breadcrumb">
+      <button class="btn-cyber ghost chamfer-sm" id="btn-back-macro" style="padding:5px 12px;" data-en="← Sector map">← 返回课程总图</button>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--accent-bright);" id="meso-bc-code">SECTOR 01</div>
+        <div style="font-family:var(--display);font-size:15px;font-weight:900;" id="meso-bc-name" data-en="Tokens and representations">词元与表征星域</div>
+      </div>
+      <span class="chip gold" id="meso-bc-progress" data-en="0/6 mastered">0/6 掌握</span>
+    </div>
+
+    <!-- Left Collapsible Directive Ribbon -->
+    <aside class="directive-rail" id="directive-rail">
+      <div class="directive-header chamfer-sm" id="directive-toggle">
+        <span class="title" data-en="Mission objectives">DIRECTIVES // 战略指引</span>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--muted);" id="directive-arrow">▾</span>
+      </div>
+      <div class="directive-body" id="directive-body"></div>
+    </aside>
+
+    <!-- 3D-Projected Floating Plates -->
+    <div id="map-labels-layer"></div>
+
+    <!-- Right Contextual Inspector (Hidden until user clicks a Chapter or Facility Node) -->
+    <aside class="map-inspector chamfer hidden" id="map-inspector"></aside>
+
+    <!-- Bottom Command Dock (Exclusive to Map views!) -->
+    <nav class="map-dock chamfer-sm" id="map-dock">
+      <button class="dock-tab active chamfer-sm" data-dock="macro">
+        <span class="en">SECTOR MAP</span>
+        <span class="cn" data-en="Course overview">课程战略总图</span>
+      </button>
+      <button class="dock-tab chamfer-sm" data-dock="codex">
+        <span class="en">CODEX</span>
+        <span class="cn" data-en="Study notes">全域智库秘典</span>
+      </button>
+      <button class="dock-tab chamfer-sm" data-dock="roster">
+        <span class="en">SQUAD &amp; RECRUIT</span>
+        <span class="cn" data-en="Recruit allies">学士招募编队</span>
+      </button>
+      <button class="dock-tab chamfer-sm" data-dock="rifts">
+        <span class="en">WEAKNESS RIFTS</span>
+        <span class="cn" data-en="Review mistakes">心魔错题裂隙</span>
+      </button>
+      <button class="dock-tab chamfer-sm" data-dock="upload">
+        <span class="en">IMPORT COURSE</span>
+        <span class="cn" data-en="Add course">导入新课程</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= VIEW 4: FULLSCREEN WORKSPACE (ZERO OVERLAP!) ================= -->
+  <section id="fullscreen-workspace">
+    <div class="ws-container" id="ws-root"></div>
+  </section>
+
+  <!-- ================= VIEW 5: TACTICAL TURN-BASED BATTLE ARENA ================= -->
+  <section id="battle-view">
+    <div class="battle-stage">
+      <!-- Player Side (2D Spine Skeletal Rig) -->
+      <div class="fighter player" id="battle-player-box">
+        <div class="fighter-art" id="battle-player-art">
+          <canvas id="player-spine-canvas" class="spine-canvas"></canvas>
+          <img id="battle-player-img" src="./assets/cmd-lumina.png" alt="指挥官" data-en-alt="Commander" style="display:none;" />
+          <div class="ally-assist-badge" id="battle-ally-badge" style="display:none;" title="出战支援学士" data-en-title="Active support ally">
+            <img id="battle-ally-img" src="" alt="支援学士" data-en-alt="Support ally" />
+          </div>
+        </div>
+        <div class="hp-box chamfer-sm">
+          <div class="hp-head">
+            <span class="name" id="battle-player-name" data-en="Linsi // Lumina Vanguard">林汐 // 启明先驱</span>
+            <span class="nums" id="battle-player-hp-text">14 / 14</span>
+          </div>
+          <div class="hp-bar-wrap">
+            <div class="hp-ghost" id="battle-player-ghost" style="width:100%"></div>
+            <div class="hp-fill" id="battle-player-fill" style="width:100%"></div>
+            <div class="hp-ticks"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:7px;flex-wrap:wrap;gap:6px;">
+            <div id="battle-player-chips" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+            <div style="display:flex;align-items:center;font-family:var(--mono);font-size:10px;color:#fde68a;">
+              EN <div class="energy-pips" id="battle-energy-pips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Telemetry -->
+      <div class="battle-center-col">
+        <div class="combo-pill" id="battle-combo">COMBO x0</div>
+        <div id="battle-turn-badge" class="chip">TURN 1</div>
+        <button class="btn-cyber ghost chamfer-sm" id="btn-battle-retreat" style="padding:5px 12px;font-size:11.5px;" data-en="Retreat [Esc]">撤离战场 [ESC]</button>
+      </div>
+
+      <!-- Boss Side (2D Spine Skeletal Rig) -->
+      <div class="fighter enemy" id="battle-enemy-box">
+        <div class="intent-banner chamfer-sm" id="battle-intent-banner">
+          <span data-en="Enemy intent: ">敌方意图：</span><strong id="battle-intent-label" data-en="Heavy strike (4 damage)">蓄力重击 (4 伤)</strong>
+        </div>
+        <div class="fighter-art" id="battle-enemy-art">
+          <canvas id="enemy-spine-canvas" class="spine-canvas"></canvas>
+          <img id="battle-enemy-img" src="./assets/boss-cipher.png" alt="守卫首领" data-en-alt="Sector boss" style="display:none;" />
+        </div>
+        <div class="hp-box chamfer-sm">
+          <div class="hp-head">
+            <span class="name" id="battle-enemy-name" data-en="Cipher Warden CIPHER-01">密文守望者 CIPHER-01</span>
+            <span class="nums" id="battle-enemy-hp-text">12 / 12</span>
+          </div>
+          <div class="hp-bar-wrap">
+            <div class="hp-ghost" id="battle-enemy-ghost" style="width:100%"></div>
+            <div class="hp-fill" id="battle-enemy-fill" style="width:100%"></div>
+            <div class="hp-ticks"></div>
+          </div>
+          <div id="battle-enemy-chips" style="display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Tactical Console (Switches cleanly between Action Select & Question Panel) -->
+    <div class="battle-console chamfer" id="battle-console"></div>
+  </section>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

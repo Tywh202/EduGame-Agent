@@ -1,0 +1,19 @@
+dialog.study-summary {width:min(760px,94vw);max-height:86dvh;overscroll-behavior:contain}
+.study-summary .reader-head {align-items:baseline}
+.study-totals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 22px}
+.study-totals div {padding:8px 0;border-top:1px solid var(--line)}
+.study-totals dt,.study-summary small {font-size:.85rem;color:#dbc89f}
+.study-totals dd {font:1.7rem Georgia,serif;margin:4px 0}
+.study-contents {display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.study-contents button {background:transparent}
+.study-contents [aria-pressed="true"] {background:#e8cf98;color:#211a12}
+.study-content {padding-top:10px}
+.study-summary summary {overflow-wrap:anywhere}
+.study-summary summary small {display:inline-block;margin-left:.8em}
+.study-plan {padding-left:1.55rem;margin-top:8px}
+.study-plan li {padding:.45em 0;border-bottom:1px solid var(--line)}
+.study-plan li::marker {color:#e8cf98}
+.study-summary .study-note-link {padding:.15em 0;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;color:#f4d490;text-align:left}
+.study-plan p {margin:.45em 0}
+.study-content blockquote {margin:1em 0;padding-left:1em;border-left:2px solid #ab915d}
+@media(max-width:500px){.study-totals{gap:6px}.study-totals dt{font-size:.75rem}.study-summary .reader-head h2{font-size:1.5rem}}

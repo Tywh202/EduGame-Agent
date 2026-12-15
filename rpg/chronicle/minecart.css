@@ -1,0 +1,79 @@
+@import url("../../study/katex/katex.min.css");
+@import url("../../study/study.css");
+
+.mine-run {
+  --mine-ink:#fff1d2; --mine-amber:#ffc376; --mine-line:#a8895c;
+  position:relative; isolation:isolate; inline-size:100%; block-size:100%; min-block-size:min(26rem,100dvh);
+  overflow:hidden; background:#121e27; color:var(--mine-ink); color-scheme:dark;
+  font:500 clamp(.87rem,1.1vw,1rem)/1.46 var(--ui-type);
+}
+.mine-run * {box-sizing:border-box;}
+.mine-run [hidden] {display:none!important;}
+.mine-run .mine-film {display:block;width:100%;height:100%;position:absolute;inset:0;}
+.mine-run .mine-glass {position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,17,23,.64),transparent 23%,transparent 78%,rgba(10,17,23,.41));}
+.mine-run button {color:var(--mine-ink);font:inherit;cursor:pointer;touch-action:manipulation;text-shadow:none;}
+.mine-run button:focus-visible {outline:3px solid #ffe6a4;outline-offset:2px;}
+.mine-run .mine-hud {position:absolute;inset: max(.65rem,env(safe-area-inset-top)) max(.78rem,env(safe-area-inset-right)) auto max(.78rem,env(safe-area-inset-left));display:flex;align-items:flex-start;gap:.8rem;justify-content:space-between;z-index:2;}
+.mine-run .mine-location {border-inline-start:3px solid var(--mine-amber);padding:.42rem .75rem;background:linear-gradient(100deg,rgba(14,24,28,.96),rgba(14,24,28,.37));box-shadow:0 3px 15px #0710182e;}
+.mine-run .mine-location strong {display:block;letter-spacing:.1em;font-size:clamp(.85rem,1.5vw,1.08rem);color:#ffe3ab;}
+.mine-run .mine-milestones {display:flex;align-items:center;gap:4px;margin-top:.32rem;}
+.mine-run .mine-milestones i {display:block;width:clamp(12px,2vw,23px);height:3px;background:#777970;}
+.mine-run .mine-milestones .done {background:#f2c274;}
+.mine-run .mine-milestones .current {background:#ffedca;box-shadow:0 0 5px #ffbb53;}
+.mine-run .mine-tools {display:flex;gap:4px;}
+.mine-run .mine-tools button, .mine-run .mine-secondary {border:1px solid #887c61;background:#15212af0;color:#f6dfb6;min-height:36px;padding:.3rem .68rem;border-radius:3px;}
+.mine-run .mine-tools button:hover,.mine-run .mine-secondary:hover {background:#334046;border-color:#f5c780;}
+.mine-run .mine-question {position:absolute;z-index:3;bottom:max(.9rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(90%,62rem);max-height:65%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#907d60 #1b262a;border:1px solid #a19071;border-top:3px solid var(--mine-amber);border-radius:4px;background:linear-gradient(115deg,rgba(17,30,36,.98),rgba(18,30,36,.93) 65%,rgba(36,40,37,.97));box-shadow:0 8px 30px #0009;padding:clamp(.65rem,1.55vw,1.15rem);}
+.mine-run .mine-qhead {display:flex;align-items:center;gap:.8rem;color:#ebc589;font-size:.79rem;line-height:1.2;letter-spacing:.055em;font-weight:750;}
+.mine-run .mine-timer-track {display:block;flex:1;min-width:16px;height:4px;background:#465051;}
+.mine-run .mine-timer-track i {display:block;transform-origin:left;background:#f8ce84;height:100%;}
+.mine-run .mine-seconds {font:700 1.01rem/1 ui-monospace,monospace;color:#ffe3af;min-width:3.1rem;text-align:right;}
+.mine-run .mine-question.hurry .mine-seconds {color:#ffa181;}
+.mine-run .mine-question.hurry .mine-timer-track i {background:#f68c69;}
+.mine-run .mine-prompt {margin:.55rem 0 .7rem;font:650 clamp(1.03rem,1.65vw,1.42rem)/1.45 Georgia,"Songti SC","Noto Serif CJK SC",serif;color:#fff2d9;overflow-wrap:anywhere;}
+.mine-run .mine-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;}
+.mine-run .mine-choice {display:flex;align-items:baseline;gap:.60rem;border:1px solid #677579;background:#26363af2;border-radius:2px;text-align:left;padding:.55rem .74rem;min-height:40px;line-height:1.35;overflow-wrap:anywhere;}
+.mine-run .mine-choice:not(:disabled):hover,.mine-run .mine-choice:not(:disabled):focus-visible,.mine-run .mine-choice.selected {border-color:#ecc37e;background:#424238;}
+.mine-run .mine-choice:disabled {cursor:wait;}
+.mine-run .mine-choice b {color:#ffcd80;font:700 .82rem ui-monospace,monospace;border-right:1px solid #9c9473;padding-right:.53rem;}
+.mine-run .mine-choice:nth-child(2) b{color:#87dcf0}.mine-run .mine-choice:nth-child(3) b{color:#b7e19c}.mine-run .mine-choice:nth-child(4) b{color:#e8b2d1}
+.mine-run .mine-choice .study-content,.mine-run .mine-prompt .study-content {min-width:0;}
+.mine-run .mine-question .katex-display {margin:.15em 0;}
+.mine-run .mine-message {margin:.7rem 0 0;color:#f1c487;}
+.mine-run .mine-overlay {position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;padding:1rem;background:#08101985;overflow:auto;}
+.mine-run .mine-card {width:min(100%,35rem);max-height:100%;overflow:auto;padding:1.25rem 1.5rem;border:1px solid #b29566;background:#18282df5;box-shadow:0 6px 35px #0008;}
+.mine-run .mine-card h2 {font:800 clamp(1.55rem,3.6vw,2.8rem)/1.1 Georgia,"Songti SC",serif;margin:0 0 .75rem;color:#ffdfa8;}
+.mine-run .mine-card p {margin:.65rem 0;line-height:1.5;}
+.mine-run .mine-card .mine-actions {margin-top:.9rem;display:flex;justify-content:center;gap:.55rem;flex-wrap:wrap;}
+.mine-run .mine-primary {font-weight:700;border:1px solid #fff0be;background:#e1b571;color:#281e1b;min-height:40px;padding:.45rem 1.1rem;border-radius:3px;}
+.mine-run .mine-primary:hover {background:#f1d49d;}
+.mine-run[data-phase="wasted"] .mine-film {filter:grayscale(.91) brightness(.52);}
+.mine-run .mine-overlay.mine-death {background:linear-gradient(180deg,transparent 30%,#0d1114b3 78%);}
+.mine-run .mine-death .mine-card {width:100%;max-width:58rem;background:transparent;border:none;box-shadow:none;padding:1rem .4rem;}
+.mine-run .mine-death h2 {font:1000 clamp(3.1rem,10.8vw,7.8rem)/.94 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:.065em;color:#ed765c;text-shadow:3px 4px 0 #291e21,0 5px 35px #190c0c;margin-bottom:1.4rem;}
+.mine-run .mine-death .mine-explanation {max-width:44rem;margin-inline:auto;color:#fbefdc;background:#101820d6;padding:.72rem;}
+.mine-run .mine-subtitle {position:absolute;z-index:2;bottom:10%;left:50%;transform:translateX(-50%);font:600 clamp(1rem,2.1vw,1.5rem)/1.4 Georgia,"Songti SC",serif;letter-spacing:.05em;max-width:90%;white-space:nowrap;padding:.35rem .8rem;background:#111b21c9;color:#ffe0ab;border-bottom:1px solid #cfa76e;pointer-events:none;}
+.mine-run .mine-live {position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);}
+@media (max-width:620px) {
+  .mine-run .mine-hud {gap:.25rem;inset-inline:.45rem;}
+  .mine-run .mine-tools button {padding:.24rem .41rem;font-size:.82rem;}
+  .mine-run .mine-question {width:calc(100% - .75rem);max-height:71%;bottom:max(.4rem,env(safe-area-inset-bottom));padding:.68rem;}
+  .mine-run .mine-choices {grid-template-columns:1fr;gap:.28rem;}
+  .mine-run .mine-choice {min-height:35px;padding:.38rem .48rem;}
+  .mine-run .mine-prompt {font-size:1.02rem;margin:.4rem 0;}
+}
+@media (max-height:480px) and (min-aspect-ratio:1.2) {
+  .mine-run .mine-question {width:76%;right:.6rem;left:auto;transform:none;bottom:.4rem;max-height:71%;padding:.48rem .65rem;}
+  .mine-run .mine-location {padding:.23rem .55rem;}
+  .mine-run .mine-prompt {font-size:.98rem;margin:.34rem 0;}
+  .mine-run .mine-choice {min-height:30px;padding:.28rem .5rem;}
+}
+
+.mine-run .mine-claim {display:flex;align-items:baseline;gap:.7rem;border-inline-start:3px solid #f3ab73;padding:.2rem .8rem;margin:.55rem 0;color:#fff3dc}
+.mine-run .mine-claim small {font:600 .85rem/1.3 var(--ui-type);color:#f4c08c;flex:none}
+.mine-run[data-phase="hazard"] .mine-question {border-top-color:#ff9869}
+.mine-run .mine-qte {position:absolute;z-index:3;left:50%;bottom:8%;transform:translateX(-50%);padding:.85rem 1.5rem 1rem;display:grid;justify-items:center;gap:.4rem;color:#fff5c9;background:#152229ec;border:2px solid #ffd28e;border-radius:.35rem;box-shadow:0 5px 32px #080d16b3;min-width:12rem;overflow:hidden}
+.mine-run .mine-qte kbd {display:grid;place-items:center;min-width:5.3rem;height:3.9rem;padding:0 1rem;border:2px solid #ffedc4;border-bottom:5px solid #bd925d;border-radius:.55rem;color:#231c19;background:linear-gradient(#fff3ca,#eab470);font:800 3.4rem/.9 system-ui,sans-serif;box-shadow:0 0 20px #e5b26650}
+.mine-run .mine-qte-meter {position:absolute;left:0;bottom:0;width:100%;height:5px;background:#f6bd74;transform-origin:left}
+.mine-run .mine-qte span {font-weight:700}
+@media(max-width:620px){.mine-run[data-phase="hazard"] .mine-choices{grid-template-columns:1fr 1fr}.mine-run .mine-claim{gap:.35rem;padding-inline:.45rem}}

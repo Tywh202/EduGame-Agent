@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><script src="/EduGame-Agent/runtime/bridge.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101c25" />
+    <title>灯路远征 | The Lantern Road</title>
+    <link rel="icon" href="/EduGame-Agent/favicon.svg" />
+    <link rel="stylesheet" href="/EduGame-Agent/study/study.css" />
+    <link rel="stylesheet" href="/EduGame-Agent/rpg/battle/battle.css" />
+    <link rel="stylesheet" href="/EduGame-Agent/rpg/world/world.css" />
+    <link rel="stylesheet" href="/EduGame-Agent/rpg/world/overland.css" />
+    <link rel="stylesheet" href="/EduGame-Agent/rpg/world/wayfinder.css" />
+    <link rel="stylesheet" href="/EduGame-Agent/rpg/world/theater.css" />
+    <link rel="stylesheet" href="/EduGame-Agent/rpg/world/combat-viewport.css" />
+    <link rel="stylesheet" href="/EduGame-Agent/rpg/world/pack.css" />
+  <link rel="stylesheet" href="/EduGame-Agent/fonts/type.css">
+</head>
+  <body class="lantern">
+    <div id="road">
+      <header id="top"></header>
+      <main id="journey"></main>
+      <aside id="game-chrome" aria-label="Game controls">
+        <button id="game-menu-toggle" data-theater="menu" aria-controls="top" type="button">
+          菜单
+        </button>
+        <button id="game-fullscreen-toggle" data-theater="fullscreen" type="button">全屏</button>
+      </aside>
+      <div id="notice" hidden>
+        <span role="status" aria-live="polite"></span>
+        <button type="button" hidden>×</button>
+      </div>
+    </div>
+    <dialog id="story-dialog" aria-labelledby="story-card-title"></dialog>
+    <script type="module" src="/EduGame-Agent/rpg/world/fullscreen.js"></script>
+    <script type="module" src="/EduGame-Agent/rpg/world/saga/story.js"></script>
+    <script type="module" src="/EduGame-Agent/rpg/world/world.js"></script>
+  </body>
+</html>
