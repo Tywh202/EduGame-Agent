@@ -39,11 +39,11 @@
 
   function launch() {
     if (worker) return;
-    const url = base + '/runtime/worker.js?v=2';
+    const url = base + '/runtime/worker.js?v=3';
     // Retain a warm interpreter across the Course Studio to game navigation.
     let engine;
     if (typeof SharedWorker !== 'undefined') {
-      try { engine = new SharedWorker(url, {name: 'edugame-aie1903-v2', extendedLifetime: true}); }
+      try { engine = new SharedWorker(url, {name: 'edugame-aie1903-v3', extendedLifetime: true}); }
       catch { /* Restricted browser profile. Use a dedicated worker below. */ }
     }
     engine ??= new Worker(url);

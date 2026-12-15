@@ -79,7 +79,7 @@ async function initialize(port) {
       return response;
     }).catch(() => null));
   }
-  const bundle = decoded(new URL('./course.zip.txt', self.location.href)).then(result => result.arrayBuffer());
+  const bundle = decoded(new URL('./course.zip.txt?v=3', self.location.href)).then(result => result.arrayBuffer());
   const [engine, files, db] = await Promise.all([startPython, bundle, openStorage().catch(() => null)]);
   pending.clear();
   py = engine;

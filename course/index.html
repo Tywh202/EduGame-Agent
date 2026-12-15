@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><script src="/EduGame-Agent/runtime/bridge.js"></script>
+<head><script src="/EduGame-Agent/runtime/bridge.js?v=3"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
@@ -9,8 +9,8 @@
   <link rel="preload" as="font" href="../fonts/inter.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="../fonts/text.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts/type.css">
-  <link rel="stylesheet" href="./course.css?v=3">
-  <script type="module" src="./course.js?v=4"></script>
+  <link rel="stylesheet" href="./course.css?v=5">
+  <script type="module" src="./course.js?v=5"></script>
 </head>
 <body>
   <header><nav>
@@ -33,13 +33,24 @@
                  aria-label="选择课程文件" data-label="Choose course files">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 29V5m-9 9 9-9 9 9M13 20H9a4 4 0 0 0-4 4v14a4 4 0 0 0 4 4h30a4 4 0 0 0 4-4V24a4 4 0 0 0-4-4h-4"/></svg>
           <strong data-en="Choose files or drop them here">选择文件或拖放到这里</strong>
-          <small data-en="Text PDF, PPTX, DOCX, TXT or Markdown">文字版 PDF、PPTX、DOCX、TXT 或 Markdown</small>
+          <small data-en="PDF, scanned PDF, PPTX, DOCX, TXT or Markdown">PDF（含扫描件）、PPTX、DOCX、TXT 或 Markdown</small>
           <small id="file-limit" data-en="Up to 4 files, 24 MiB each">最多 4 个文件，每份上限 24 MiB</small>
           <small id="developer-limit" hidden data-en="One file up to 10 MB">单次 1 个文件，最大 10 MB</small>
         </label>
         <div id="files" hidden>
           <span id="filenames"></span>
           <button type="button" id="remove" data-en="Clear files">移除文件</button>
+        </div>
+        <div id="visuals" hidden>
+          <div class="head">
+            <h3 data-en="Course images">课件图像</h3>
+            <button type="button" id="select-figures"></button>
+          </div>
+          <p id="figure-count" class="fine"></p>
+          <div id="gallery"></div>
+          <p id="figure-privacy" class="fine"></p>
+          <div id="recognition" aria-live="polite" hidden></div>
+          <button id="recognize" type="button" hidden></button>
         </div>
         <div class="note-label">
           <label for="notes" id="notes-label" data-en="Or paste your notes">也可直接粘贴笔记</label>
@@ -126,9 +137,17 @@
             <label class="field"><span>Base URL</span><input id="base" type="url" value="https://api.deepseek.com" required spellcheck="false"></label>
             <label class="field"><span data-en="Model ID">模型名称</span><input id="model" value="deepseek-flash" required spellcheck="false"></label>
             <label class="field"><span data-en="API Key">个人密钥</span><input id="key" type="password" placeholder="API Key" autocomplete="off" required spellcheck="false"></label>
-            <p class="fine" data-en="Your browser sends excerpts and your API key directly to this provider. Use a trusted service that allows browser requests. Charges may apply.">浏览器将正文摘录和个人密钥直接发给所选平台。请使用可信且支持浏览器跨域请求的服务，调用可能产生费用。</p>
+            <label class="field">
+              <span data-en="Image input">模型视觉能力</span>
+              <select id="vision-mode">
+                <option value="auto" data-en="Auto-detect">自动检测</option>
+                <option value="vision" data-en="Vision model">支持识图</option>
+                <option value="ocr" data-en="Text only (local OCR)">仅支持文字（本机 OCR）</option>
+              </select>
+            </label>
+            <p class="fine" data-en="Use a trusted provider that accepts browser requests. It receives your key and the selected material. Charges may apply.">请使用可信且支持浏览器请求的平台。浏览器将个人密钥和选定的资料直接发给该平台，可能产生费用。</p>
           </fieldset>
-          <p class="fine" id="developer-privacy" hidden data-en="The course service checks the file type and size, then sends the excerpts to DeepSeek. The original file stays in your browser.">课程服务核对文件类型和大小后，将正文摘录发给 DeepSeek。原文件留在浏览器里。</p>
+          <p class="fine" id="developer-privacy" hidden data-en="The course service sends selected images, nearby text and excerpts to DeepSeek. The original document stays on your device.">课程服务将所选图像、相关文字和正文摘录发送给 DeepSeek。原文件留在浏览器里。</p>
         </fieldset>
         <button type="submit" class="primary" id="start" disabled>生成并进入游戏</button>
         <div id="status" role="status" hidden></div>
@@ -136,6 +155,12 @@
       </section>
     </form>
   </main>
+  <dialog id="figure-dialog" aria-labelledby="figure-ref">
+    <div class="head"><strong id="figure-ref"></strong><button id="close-figure" type="button" data-en="Close">关闭</button></div>
+    <img id="figure-zoom" alt="">
+    <p id="figure-context" class="fine"></p>
+    <p id="figure-description"></p>
+  </dialog>
   <dialog id="developer-dialog" aria-labelledby="developer-title" aria-describedby="developer-body">
     <div class="seal">
       <svg viewBox="0 0 32 32" aria-hidden="true">

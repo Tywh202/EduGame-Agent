@@ -97,8 +97,20 @@ export function practice(terms, language, game) {
 }
 
 export function selectExcerpts(rows) {
-  const text = rows.filter(row => row.text.length >= 5);
-  const count = Math.min(36, text.length);
+  // Reserve at least one grounded excerpt per selected diagram or scan.
+  const pictures = rows.filter(row => row.visual && row.text.trim());
+  const text = rows.filter(row => !row.visual && row.text.length >= 5);
+  if (pictures.length) {
+    const primary = pictures.map(row => ({...row, text: row.text.slice(0, 480)}));
+    const details = pictures.filter(row => row.text.length > 480).map(row => ({...row, text: row.text.slice(480, 960)}));
+    const space = Math.max(0, 36 - primary.length);
+    return [...primary, ...sampleRows(text, space), ...details].slice(0, 36);
+  }
+  return sampleRows(text, 36);
+}
+
+function sampleRows(text, max) {
+  const count = Math.min(max, text.length);
   return Array.from({length: count}, (_, i) => {
     const row = text[Math.round(i * (text.length - 1) / Math.max(1, count - 1))];
     return {...row, text: row.text.slice(0, 480)};
@@ -123,8 +135,17 @@ export function makeRequest(settings, lang, excerpts, target = '4–8') {
     + 'Write all other fields including options in ' + language + '. Each note needs two different questions with four distinct choices and a single correct zero-based answer. '
     + 'Keep prompts under 130 characters, options under 45, hints under 90, all other strings under 280. '
     + 'Skip covers, headings, administrative data and course codes. Avoid recall of document wording, external links, images, HTML, decorative middle dots, and contrastive negative constructions. '
+    + 'Prioritize concrete facts and numerical relationships in the excerpts. If a fact comes from a diagram, restate all needed labels, values, relationships and units in the question. '
     + 'Give each question a unique prompt. Use direct, affirmative language throughout, including explanations. '
-    + 'Avoid 不能, 不是, 而是, 而非, 并非, 不仅, 不代表, 不一定, 不等于. Never reference missing figures. Output only JSON.';
+    + 'Avoid 不能, 不是, 而是, 而非, 并非, 不仅, 不代表, 不一定, 不等于. '
+    + 'CRITICAL: A student sees exactly ONE prompt and its choices. They will NEVER see your notes, other questions, the source or any figure. '
+    + 'In EVERY prompt first state a short complete scenario with all necessary inputs, THEN ask the question. '
+    + 'Label EVERY given value next to its group, category or variable in each prompt. Do not give an ordered list of unlabeled numbers. Specify rounding when required. '
+    + 'For a numerical comparison give both values and units. For an experiment state what varies and what is measured and ask students to reason. '
+    + 'Example structure only: "Two seedlings grow 7 cm and 11 cm in one week. How much greater is the second growth?" '
+    + 'Never ask what the chart says, which bar is longest, what was observed in "this experiment", or which number appears in the source. '
+    + '把解题所需的已知条件、每组数据和单位直接写进每一道题干，再提问。组名和数值要一一配对，如甲组 7 厘米，乙组 11 厘米。禁止让学生回忆图表或猜测实验条件。'
+    + 'If the student needs any part of the unseen handout, rewrite the prompt. Output only JSON.';
   const content = JSON.stringify(excerpts.map(({text}, source) => ({source, text})));
   let endpoint = url.href.replace(/\/+$/, '');
   const headers = {'Content-Type': 'application/json'};
@@ -154,6 +175,17 @@ export function makeRequest(settings, lang, excerpts, target = '4–8') {
 // exercises so a single bad explanation does not block other verified lessons.
 const unsuitable = /[\u00b7\u30fb]|并不|并非|而非|而是|不是|不代表|不等于|不等同|不意味|不保证|不构成|不必然|不一定|不完全|不证明|不只|不单|不光|不仅|不能|[只仅]能(?:说明|证明)|不足以|无法(?:证明|说明)|更准确地说|\bnot\s+(?:only|just|simply|merely)\b|\bnot\b[^.!?\n]{0,180}\b(?:but|rather|instead)\b|\brather than\b/iu;
 
+// Reject prompts which point to material a player cannot see during a turn.
+function needsFigure(prompt, source) {
+  if (/图中|如图|下图|上图|根据图|见图|下表|上表|(?:柱状图|条形图|折线图|曲线图|表格)中|^(?:在|根据)?(?:该|本|此)(?:实验|研究|图表|示意图)|\b(?:see|shown in|from|in|refer to|according to)\s+(?:(?:a|the|this|following|above|below)\s+)?(?:(?:bar|line|pie)\s+)?(?:graph|plot|table|figure|diagram|chart)\b/iu.test(prompt)) return true;
+  const ordered = /分别为|分别是|respectively/iu.exec(prompt);
+  if (ordered && /(?:[A-Z甲乙丙丁]组|对照组|实验组|group\s+[a-z])/iu.test(prompt.slice(ordered.index))
+      && !/(?:[A-Z甲乙丙丁]组|对照组|实验组|group\s+[a-z])/iu.test(prompt.slice(0, ordered.index))) return true;
+  const numbers = s => (s.match(/\d+(?:[.,]\d+)?/gu) || []).length;
+  return numbers(source) >= 2 && numbers(prompt) < 2 &&
+    /比.{1,36}多少|相差多少|总和是|差值是|how much (?:more|less|higher|lower|greater|taller)|difference between .+ (?:groups?|samples?)/iu.test(prompt);
+}
+
 export function verifyLessons(data, excerpts, en) {
   const valid = (s, limit) => typeof s === 'string' && s.trim() && s.length <= limit && !/https?:\/\/|<\w+|!\[/i.test(s);
   const display = (s, limit) => valid(s, limit) && !unsuitable.test(s);
@@ -165,7 +197,7 @@ export function verifyLessons(data, excerpts, en) {
         || terms.has(norm(item.term)) || !Array.isArray(item.questions)) continue;
     const questions = [];
     for (const q of item.questions.slice(0, 2)) {
-      if (!display(q?.prompt, 800) || prompts.has(norm(q.prompt))
+      if (!display(q?.prompt, 800) || prompts.has(norm(q.prompt)) || needsFigure(q.prompt, source.text)
           || !display(q.hint, 300) || !display(q.explanation, 1200)
           || !Array.isArray(q.options) || q.options.length !== 4 || !q.options.every(s => display(s, 200))
           || new Set(q.options.map(norm)).size !== 4 || !Number.isInteger(q.answer) || q.answer < 0 || q.answer >= 4) continue;
@@ -214,7 +246,7 @@ export async function readLessons(response, en) {
 
 // Match Windows Explorer's 10 MB boundary (10 MiB), using the actual file length.
 export const developerLimit = 10 * 1024 ** 2;
-const courseService = 'https://1552943095-1xhu1mboc3.ap-guangzhou.tencentscf.com/v1/lessons';
+export const courseService = 'https://1552943095-1xhu1mboc3.ap-guangzhou.tencentscf.com/v1';
 
 export async function generateSponsored(excerpts, file, language, cancel) {
   const en = language === 'en';
@@ -222,7 +254,7 @@ export async function generateSponsored(excerpts, file, language, cancel) {
     : '开发者服务暂时不可用，请稍后重试或改用个人密钥。';
   let response;
   try {
-    response = await fetch(courseService, {
+    response = await fetch(courseService + '/lessons', {
       method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({language, files: [{size: file.size, extension: file.extension}],
         excerpts: excerpts.map(item => item.text)}),

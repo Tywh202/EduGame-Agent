@@ -121,6 +121,37 @@ html:has(#developer-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   #developer-toggle, #developer-toggle::before, #developer-options summary::before { transition: none; }
 }
+#visuals { margin-top: 24px; padding-top: 22px; border-top: 1px solid #e6e6eb; }
+#visuals h3 { margin: 0; font-size: 17px; letter-spacing: -.015em; }
+#visuals button { font-size: 14px; }
+#figure-count { margin-top: 5px; font-variant-numeric: tabular-nums; }
+#gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(135px, 100%), 1fr));
+  gap: 12px; margin: 13px -3px 0; padding: 3px; max-height: 330px; overflow: auto; }
+#gallery > div { min-width: 0; padding: 5px; border-radius: 13px; background: #f5f5f7; border: 1px solid #eeeef0; }
+#gallery > div:has(input:checked) { background: #eff7ff; border-color: #0071e3; }
+#gallery button { width: 100%; display: block; border-radius: 8px; overflow: hidden; cursor: zoom-in; }
+#gallery img { display: block; width: 100%; height: 100px; object-fit: contain; background: #fff; }
+#gallery label { cursor: pointer; display: flex; gap: 7px; align-items: center; padding: 8px 3px 3px; }
+#gallery input { margin: 0; flex-shrink: 0; width: 17px; height: 17px; accent-color: #0071e3; }
+#gallery label span { font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+#gallery label:has(:disabled:not(:checked)) { opacity: .55; cursor: default; }
+#recognize { margin-top: 12px; padding: 9px 16px; border-radius: 24px; background: #eaf4ff; color: #0060bd; }
+#recognition { color: #025cae; font-size: 14px; font-weight: 530; line-height: 1.7; margin-top: 10px; }
+#preview li { white-space: pre-line; }
+#preview li strong { display: block; color: var(--blue); font-weight: 530; font-size: 13px; }
+#figure-dialog { border: 0; border-radius: 22px; color: #1d1d1f; width: min(900px,100% - 22px);
+  padding: 0 clamp(14px,3vw,26px) 20px; background: #fff; overflow-wrap: anywhere; }
+#figure-dialog::backdrop { background: #10152280; backdrop-filter: blur(12px); }
+#figure-dialog .head { position: sticky; background: #fff; top: 0; padding: 16px 0; gap: 18px; }
+#close-figure { flex-shrink: 0; }
+#figure-zoom { display: block; width: 100%; max-height: 68vh; object-fit: contain; background: #f5f5f7; border-radius: 10px; }
+#figure-description { white-space: pre-wrap; line-height: 1.7; margin-top: 15px; }
+#figure-description:empty, #figure-context:empty { display: none; }
+html:has(#figure-dialog[open]) { overflow: hidden; }
+@media (max-width: 500px) {
+  #gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  #visuals .head { flex-wrap: wrap; gap: 8px; }
+}
 .field { display: flex; gap: 10px; align-items: center; border-radius: 12px; border: 1px solid var(--rule); font-size: 14px;
   margin-top: 12px; padding: 0 12px; }
 .field span { flex: 0 0 auto; color: var(--muted); }
@@ -134,7 +165,7 @@ html:has(#developer-dialog[open]) { overflow: hidden; }
 #status.error { color: #bd2721; }
 #cancel { display: block; margin: 10px auto 0; font-size: 14px; }
 @media (min-width: 936px) and (min-height: 800px) {
-  .paper:not(:has(#preview[open])) { position: sticky; top: 74px; }
+  .paper:not(:has(#preview[open], #visuals:not([hidden]))) { position: sticky; top: 74px; }
 }
 @media (max-width: 935px) {
   form { grid-template-columns: 1.2fr 1fr; gap: 16px; }
